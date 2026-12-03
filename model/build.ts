@@ -7,6 +7,8 @@ import { createContext } from './context.ts';
 import { buildBody } from './body.ts';
 import { buildHead } from './head.ts';
 import { buildFins } from './fins.ts';
+import { buildSurface } from './surface/index.ts';
+import { buildPaint } from './paint/index.ts';
 import { motionSpec } from './motion.ts';
 import type { BuildContext, BuildInput, BuildModule, BuildOptions, FishModel, FormGenes, Vec3 } from './types.ts';
 
@@ -15,6 +17,8 @@ export const buildStages: readonly [string, BuildModule][] = [
   ['body', buildBody],
   ['head', buildHead],
   ['fins', buildFins],
+  ['surface', buildSurface],
+  ['paint', buildPaint],
 ];
 
 /** The complete form genes `build` uses for an input. */
