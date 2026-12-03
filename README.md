@@ -49,12 +49,51 @@ bun cli.ts --help
 ```
 
 - `--seed`: a string used to generate the fish and its caption. If omitted, a pseudo-Latin name is generated.
-- `--format`: `svg` (default), `smil`, `json`, `csv`, or `ps`.
+- `--format`: `svg` (default), `smil`, `json`, `csv`, or `ps`; or a 3D model as `glb`, `stl`, or `obj` (see [3D specimens](#3d-specimens)).
 - `--speed`: a positive multiplier for SMIL drawing speed; `2` draws twice as fast.
 - `--preset`: `procedural` (default), `explorer`, or a named inspiration ID from `--list-presets`.
 - `--shape`, `--texture`, `--pattern`, `--tail`: independent overrides using stable keys from `--list-traits`.
 
 Invalid arguments produce an error on stderr and a nonzero exit status.
+
+## 3D specimens
+
+Every fish the engine draws also exists as a 3D model. The model includes everything a side view can't show: the girth and cross-section, head width and snout shape, eyes on both flanks, fin splay, and swimming. In the editor, switch **View** to the 3D model (`/?seed=…&view=model`) to orbit the specimen and watch it swim. The **Form** panel exposes the form genes (cross-section, head, eyes, fins, skin, motion), and the model can be downloaded as GLB, STL or OBJ. Each inspiration fixes researched form values: the tuna gets peduncle keels and thunniform swimming, the butterflyfish a knife-thin disc, the catfish a broad flat head with upward-looking eyes. Sources and caveats are in [the 3D morphology notes](docs/3d-morphology.md); the architecture is in [the 3D plan](docs/3d-plan.md).
+
+```sh
+bun cli.ts --seed "Thunnus rex" --preset tuna --format glb > tuna.glb
+bun cli.ts --seed "River specimen" --preset sturgeon --format stl > sturgeon.stl
+bun cli.ts --seed "Reef specimen" --preset butterflyfish --format obj --mtl reef.mtl > reef.obj
+bun cli.ts --preset catfish --format glb --detail preview --form section.compression=1.2 --form motion.mode=anguilliform > odd.glb
+bun cli.ts --list-form
+```
+
+- `--format glb`: binary glTF 2.0. Each part (body, eyes, fins, teeth, barbels, …) is its own mesh, grouped under `fish → group → part` nodes. Materials are PBR metallic-roughness with embedded PNG base colour, normal and occlusion-roughness-metal textures. Wet skin, guanine sheen and translucent fins use `KHR_materials_clearcoat`, `KHR_materials_iridescence`, `KHR_materials_transmission`, `KHR_materials_volume` and `KHR_materials_ior`; these are only declared when used. The swim axis is the custom `_AXIAL` attribute. The root node scales model units to metres (1 unit = 1 mm).
+- `--format stl`: binary STL of every part merged, Z up, 1 unit = 1 mm. The body is closed and the fins are thickened shells, but the parts overlap without being unioned. Most slicers handle this; CAD tools may need a mesh repair first.
+- `--format obj`: OBJ text on stdout. Add `--mtl path` to also write the materials and their PNG textures next to that path.
+- `--detail preview|full` (default `full`) picks the mesh and texture resolution.
+- `--form key=value` overrides one form gene. Repeat it for several. Values are checked against the gene ranges from `--list-form`, and `motion.mode` also accepts a name. It combines with `--preset` and the trait overrides.
+
+In code:
+
+```ts
+import { build, form_for_preset } from './model/index.ts';
+import { exportGLB, exportSTL, exportOBJ } from './model/export/index.ts';
+import { colour_for_preset, parameters_for_preset } from './presets.ts';
+
+const seed = 'Thunnus rex';
+const model = build({
+  seed,
+  params: parameters_for_preset(seed, 'tuna'),
+  genes: colour_for_preset(seed, 'tuna'),
+  form: { ...form_for_preset(seed, 'tuna'), 'section.compression': 0.7 },
+}, { detail: 'full' });
+await Bun.write('tuna.glb', await exportGLB(model));   // Promise<Uint8Array>
+await Bun.write('tuna.stl', exportSTL(model));          // Uint8Array
+const { obj, mtl } = exportOBJ(model);                  // strings
+```
+
+`build` is a pure function of the seed, line-work parameters, colour genes and form genes. The same inputs give byte-identical buffers, textures and exports. A `FishModel` holds plain typed arrays (`parts[].mesh`), RGBA texture buffers, material definitions, bounds and a `motion` description for the swim. `model/` and `model/export/` import no 3D library and run in Bun, the browser and the editor's worker; the PNG encoder uses `Bun.deflateSync` or `CompressionStream`.
 
 ## TypeScript library
 
