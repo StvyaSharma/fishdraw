@@ -6,6 +6,7 @@ import { formGenes, normalizeForm } from './genes.ts';
 import { createContext } from './context.ts';
 import { buildBody } from './body.ts';
 import { buildHead } from './head.ts';
+import { buildFins } from './fins.ts';
 import { motionSpec } from './motion.ts';
 import type { BuildContext, BuildInput, BuildModule, BuildOptions, FishModel, FormGenes, Vec3 } from './types.ts';
 
@@ -13,6 +14,7 @@ import type { BuildContext, BuildInput, BuildModule, BuildOptions, FishModel, Fo
 export const buildStages: readonly [string, BuildModule][] = [
   ['body', buildBody],
   ['head', buildHead],
+  ['fins', buildFins],
 ];
 
 /** The complete form genes `build` uses for an input. */
