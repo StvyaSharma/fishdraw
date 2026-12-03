@@ -1,12 +1,13 @@
 import type { DialConfig } from 'dialkit';
 import { geneGroups, type Genes, type GeneGroup } from '../colour/index.ts';
 
-/** The Colour panel is generated from the gene specs: one folder per gene
- * group, one control per gene. A new effect's genes appear here on their own. */
-export function colourControlConfig(genes: Genes, groups: GeneGroup[] = geneGroups()) {
+/** A panel generated from gene specs: one folder per gene group, one control
+ * per gene. Folders listed in `open` start expanded. The Colour and Form
+ * panels both use it, so a new gene appears in its panel on its own. */
+export function geneControlConfig(genes: Genes, groups: readonly GeneGroup[], open: readonly string[] = []) {
   const config: Record<string, unknown> = {};
   for (const group of groups) {
-    const folder: Record<string, unknown> = { _collapsed: !['palette', 'style'].includes(group.key) };
+    const folder: Record<string, unknown> = { _collapsed: !open.includes(group.key) };
     for (const gene of group.genes) {
       const value = genes[`${group.key}.${gene.key}`];
       if (gene.kind === 'range') folder[gene.key] = [value, gene.min, gene.max, gene.step];
@@ -19,7 +20,7 @@ export function colourControlConfig(genes: Genes, groups: GeneGroup[] = geneGrou
 }
 
 /** Turn panel values back into flat genes. */
-export function colourOverrides(values: Record<string, unknown>, groups: GeneGroup[] = geneGroups()): Genes {
+export function geneOverrides(values: Record<string, unknown>, groups: readonly GeneGroup[]): Genes {
   const genes: Genes = {};
   for (const group of groups) {
     const folder = values[group.key] as Record<string, unknown> | undefined;
@@ -30,4 +31,13 @@ export function colourOverrides(values: Record<string, unknown>, groups: GeneGro
     }
   }
   return genes;
+}
+
+/** The Colour panel: one folder per colour effect. */
+export function colourControlConfig(genes: Genes, groups: readonly GeneGroup[] = geneGroups()) {
+  return geneControlConfig(genes, groups, ['palette', 'style']);
+}
+
+export function colourOverrides(values: Record<string, unknown>, groups: readonly GeneGroup[] = geneGroups()): Genes {
+  return geneOverrides(values, groups);
 }

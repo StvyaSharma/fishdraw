@@ -7,7 +7,7 @@ import { FishEditor } from '../editor.tsx';
 import { views, type View } from '../view.ts';
 
 /** The specimen lives in the URL, so every fish is a shareable link:
- * `/?seed=Salmo+salar&inspiration=pike&view=engraved`. */
+ * `/?seed=Salmo+salar&inspiration=pike&view=engraved`, or `view=model` for the 3D specimen. */
 interface SpecimenSearch { seed?: string; inspiration?: string; view?: View }
 
 const DEFAULT_SEED = 'Biggus fishus';
@@ -54,6 +54,7 @@ function SpecimenPanel({ seed, presetId, view, onShow }: { seed: string; presetI
       { value: 'watercolour', label: 'Watercolour · p5.brush' },
       { value: 'engraved', label: 'Engraved colour · plotter' },
       { value: 'lines', label: 'Line drawing' },
+      { value: 'model', label: '3D specimen · three.js' },
     ], default: view },
     draw: { type: 'action' },
     random: { type: 'action' },

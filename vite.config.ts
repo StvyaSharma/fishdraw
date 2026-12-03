@@ -21,6 +21,8 @@ export default defineConfig({
   build: {
     outDir: '../dist',
     emptyOutDir: true,
+    // three.js is one ~570 kB chunk, loaded lazily by the 3D view only.
+    chunkSizeWarningLimit: 600,
     rolldownOptions: {
       output: {
         // Framework code changes far less often than the app: separate chunks
@@ -30,6 +32,8 @@ export default defineConfig({
             { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
             { name: 'panels', test: /node_modules[\\/](dialkit|motion|motion-dom|motion-utils|framer-motion)[\\/]/ },
             { name: 'router', test: /node_modules[\\/]@tanstack[\\/]/ },
+            // three.js loads only with the 3D view (web/viewer/scene.ts).
+            { name: 'three', test: /node_modules[\\/]three[\\/]/ },
           ],
         },
       },
