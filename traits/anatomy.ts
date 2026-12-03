@@ -1,9 +1,9 @@
 import type { Drawing, Polyline, Point } from '../fishdraw.ts';
-import { path, type TraitContext } from './types.ts';
+import { path, type FinGeometry, type TraitContext } from './types.ts';
 import { ink } from './organic.ts';
 
 /** Continuous median fin for eel-inspired silhouettes: its strokes, and its margin as an outline for colour. */
-export function ribbonFin(c: TraitContext): { outline: Polyline; strokes: Drawing } {
+export function ribbonFin(c: TraitContext): { outline: Polyline; strokes: Drawing; fin: FinGeometry } {
   const { body, params: p, random, noise } = c;
   const start = 0.16 + random() * 0.1;
   const lowerEnd = 0.3 + random() * 0.1;
@@ -35,6 +35,21 @@ export function ribbonFin(c: TraitContext): { outline: Polyline; strokes: Drawin
     ...(p.has_anal ? lower : [body.point(1, 1)]),
   ];
   const strokes: Drawing = [ink(c, margin, 1.2)];
+  // Untrimmed geometry for the 3D model; computed without randomness, so every
+  // root → margin ray is recorded, including those the drawing skips.
+  const upperBase = path(samples, t => body.point(start + t * (1 - start), -1));
+  const lowerBase = path(samples, t => body.point(1 - t * (1 - lowerEnd), 1));
+  const rays: Drawing = [];
+  for (let i = 2; i < samples; i++) {
+    if (p.has_dorsal) rays.push([upperBase[i], upper[i]]);
+  }
+  for (let i = 2; i < samples; i++) {
+    if (p.has_anal) rays.push([lowerBase[i], lower[i]]);
+  }
+  const fin: FinGeometry = {
+    base: [...(p.has_dorsal ? upperBase : [body.point(1, -1)]), end, ...(p.has_anal ? lowerBase : [body.point(1, 1)])],
+    rays, margin, upper: p.has_dorsal ? upperBase.length : 1,
+  };
   for (let i = 2; i < samples; i++) {
     if (random() < 0.23) continue;
     const t = i / (samples - 1);
@@ -49,7 +64,7 @@ export function ribbonFin(c: TraitContext): { outline: Polyline; strokes: Drawin
         root[1] + (edge[1] - root[1]) * s * length]), 0.6));
     }
   }
-  return { outline: margin, strokes };
+  return { outline: margin, strokes, fin };
 }
 
 export const finArrangements = [

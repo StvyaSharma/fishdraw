@@ -1,0 +1,2382 @@
+[
+ {
+  "seed": "Spec A",
+  "preset": "procedural",
+  "variant": {},
+  "sha256": "55dc08325bac1c08b2a24c6c3be46b02b542e870922b102b027c76402587c9c4"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "procedural",
+  "variant": {
+   "finlet_type": 1
+  },
+  "sha256": "55dc08325bac1c08b2a24c6c3be46b02b542e870922b102b027c76402587c9c4"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "procedural",
+  "variant": {
+   "finlet_type": 2
+  },
+  "sha256": "70eb045fea7a1235cf650e26a6fcb7543583bcbae0f54f1fbb3af4aa51d8966c"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "procedural",
+  "variant": {
+   "finlet_type": 3
+  },
+  "sha256": "592ecd284f7f31a270ff71c3f93cb59dd98ce9337eac997482d8ac307675927c"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "procedural",
+  "variant": {
+   "finlet_type": 4
+  },
+  "sha256": "d80be0cb436866b7ccc35c207ff361e2abbaa313dff2c327fe0ffd5370dbecda"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "procedural",
+  "variant": {
+   "finlet_type": 5
+  },
+  "sha256": "0730c8b1115a433725de2fc02fd5ed5e8d9c87f6222ed81e190f5bb183b69706"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "procedural",
+  "variant": {
+   "tail_type": 6
+  },
+  "sha256": "b3c434d47ddede0ba89f80263b20af4b46a74a217433e141a769b021296f4fb2"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "procedural",
+  "variant": {
+   "tail_type": 7
+  },
+  "sha256": "ff6ec24d72659b450199a64284b7ab9a1ea57a5ee1d12264dfb3563872ecdd1b"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "procedural",
+  "variant": {
+   "tail_type": 8
+  },
+  "sha256": "8ed8d60e247c358a9f1cf5edba5619554e1ec0123259b40ab5a901d22bad5bd4"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "procedural",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 0,
+   "beard_length": 20
+  },
+  "sha256": "ee5791d4eff0ca8d6897db5a538f0d3042f00412c393dc76651ee7b7627ef037"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "procedural",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 1,
+   "beard_length": 20
+  },
+  "sha256": "cb70deb0a1d70104e4ac3ad09fa8c2e15a42a92aa7974c3954a0fceda0c8d1a3"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "procedural",
+  "variant": {
+   "has_moustache": 1,
+   "moustache_length": 30
+  },
+  "sha256": "9ad4403b8ddc564d6c4d449dd4f1cd0a401802e7bbb49ac089e7a535d9c57e31"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "procedural",
+  "variant": {
+   "lateral_line_type": 2,
+   "has_ocellus": 1
+  },
+  "sha256": "06389b9969f980d9f7d7fc6095fc4039d59e1ccff41b18fdd7a03f517beefd25"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "procedural",
+  "variant": {
+   "dorsal_texture_type": 1,
+   "wing_texture_type": 1,
+   "pelvic_texture_type": 1,
+   "anal_texture_type": 1
+  },
+  "sha256": "937b02e2dc7fb3e627635bd50a75fced0d5ec17bb9f7afce68ac31ee39a69070"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "explorer",
+  "variant": {},
+  "sha256": "c026a9d110c73027fb9e10d1cdae59eb1a4a4bbaf783277a749c127a134190cb"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "explorer",
+  "variant": {
+   "finlet_type": 1
+  },
+  "sha256": "f6741b0e29f0e733cfa28e170a2ba3cec5cf4c01fd5082984c9a153cf7dfbc8f"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "explorer",
+  "variant": {
+   "finlet_type": 2
+  },
+  "sha256": "944a2d710546b447c9878e924a2a39da025ef40bc901d81a6d92df177cd49e4a"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "explorer",
+  "variant": {
+   "finlet_type": 3
+  },
+  "sha256": "cf43ed25853829f03ebe1b320fa3b712c9a627570a8eb68183f7a0ef7528ad56"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "explorer",
+  "variant": {
+   "finlet_type": 4
+  },
+  "sha256": "c026a9d110c73027fb9e10d1cdae59eb1a4a4bbaf783277a749c127a134190cb"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "explorer",
+  "variant": {
+   "finlet_type": 5
+  },
+  "sha256": "88deab3b8588f1faac8d1a4071a9e9f2af73b1b8f942ac3d530e21ba3809eab9"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "explorer",
+  "variant": {
+   "tail_type": 6
+  },
+  "sha256": "ef5799632cf8762d5351a69c3a4e2ef9b808ee0e35bc15202d0a6d89303e9ee1"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "explorer",
+  "variant": {
+   "tail_type": 7
+  },
+  "sha256": "860899e96dc915fb70b9d3dd85f7bdf336cff6c8d38b8bd9cd6383e913339e32"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "explorer",
+  "variant": {
+   "tail_type": 8
+  },
+  "sha256": "30e591422906ac328e49e0ef88b4fa2b19a31fe65b08e2c81c62fbe1abd54feb"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "explorer",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 0,
+   "beard_length": 20
+  },
+  "sha256": "62ecd868d3049530b5097a14655488d0298f9726c670d1f7f35d514ba4cb1cef"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "explorer",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 1,
+   "beard_length": 20
+  },
+  "sha256": "6f6883e995d9d4130e51af8995896002015a579305d8aa3d1edb0e8102979340"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "explorer",
+  "variant": {
+   "has_moustache": 1,
+   "moustache_length": 30
+  },
+  "sha256": "689618e194e1127fecd5ac9e9cef986874188d82686aa7d64a40ed4123f5700d"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "explorer",
+  "variant": {
+   "lateral_line_type": 2,
+   "has_ocellus": 1
+  },
+  "sha256": "2ba0812fd1418f1f29ac1650ed72c282d79b52cbcc5144111400121b292fdc7a"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "explorer",
+  "variant": {
+   "dorsal_texture_type": 1,
+   "wing_texture_type": 1,
+   "pelvic_texture_type": 1,
+   "anal_texture_type": 1
+  },
+  "sha256": "2e9722d987f1cf84b9d472801539807e73554aef9ac539120388926146859021"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "tuna",
+  "variant": {},
+  "sha256": "174909daf7a71a14bd413ce0323b2647e3dd79df5d5a055045b69e84b134de32"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "tuna",
+  "variant": {
+   "finlet_type": 1
+  },
+  "sha256": "235ac2a4c7c39bd49a1dddd2d7cf3ab304d265ba7efe5a3fb74e28ac73dc0200"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "tuna",
+  "variant": {
+   "finlet_type": 2
+  },
+  "sha256": "f2be35c9421398657a88eba4b91d15b69af6ebd11677dc039d60174d2f538388"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "tuna",
+  "variant": {
+   "finlet_type": 3
+  },
+  "sha256": "fe37c4928cfe7a9da2e46c31e61f9e2107022aa1765f3939d98ec4a66e2bac7d"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "tuna",
+  "variant": {
+   "finlet_type": 4
+  },
+  "sha256": "174909daf7a71a14bd413ce0323b2647e3dd79df5d5a055045b69e84b134de32"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "tuna",
+  "variant": {
+   "finlet_type": 5
+  },
+  "sha256": "902e31d2e6075a3a1f8958fcfffd63ff2a67f7c25d821b51cf3a763f8a89667a"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "tuna",
+  "variant": {
+   "tail_type": 6
+  },
+  "sha256": "50568a16e38e71d906c4d1a0b7bdf26695a2c3b02b38908956498f3275ca2c48"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "tuna",
+  "variant": {
+   "tail_type": 7
+  },
+  "sha256": "3e56de309db53f5ea4d770997cee660dd209ecbd596dffb322a888d2c8a412f6"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "tuna",
+  "variant": {
+   "tail_type": 8
+  },
+  "sha256": "711af663fc35fa6b0b537a9099008309174556329c7e56d457d39713f8d52988"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "tuna",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 0,
+   "beard_length": 20
+  },
+  "sha256": "eb7daed09f147d5058cf2ef1f5ddc19c9b6e3a92cbf111484157311700f853ff"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "tuna",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 1,
+   "beard_length": 20
+  },
+  "sha256": "c463cae5e9d2184e65e215c5e4db3167d386fc6c61763fe0a949881150bd6120"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "tuna",
+  "variant": {
+   "has_moustache": 1,
+   "moustache_length": 30
+  },
+  "sha256": "67f4e7454aca4cb464e4ea62e4507efedd08dd2acb87bf66f01e6f9870b36590"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "tuna",
+  "variant": {
+   "lateral_line_type": 2,
+   "has_ocellus": 1
+  },
+  "sha256": "9864a0fe2b6bf0fe60a03ccb95c880a415aa075d072d9ef3c8a43d1d3e7d690e"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "tuna",
+  "variant": {
+   "dorsal_texture_type": 1,
+   "wing_texture_type": 1,
+   "pelvic_texture_type": 1,
+   "anal_texture_type": 1
+  },
+  "sha256": "8590067b30ec364bf71b2dd4b3ced45c56831d8ab0aca245ebbb0949f52a57a8"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "butterflyfish",
+  "variant": {},
+  "sha256": "53fb6703701051f3611e1f40e943a072a7b1b57be1e976c8e7d3c2a175710340"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "butterflyfish",
+  "variant": {
+   "finlet_type": 1
+  },
+  "sha256": "3376880f3787c19a48a77a78edb0cdc698610b3777893c90591241b832c06c32"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "butterflyfish",
+  "variant": {
+   "finlet_type": 2
+  },
+  "sha256": "4bf56fee69990a182dfd2cbf3a3826f94c6ae444f9f3072eb0ef085b32245b78"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "butterflyfish",
+  "variant": {
+   "finlet_type": 3
+  },
+  "sha256": "53fb6703701051f3611e1f40e943a072a7b1b57be1e976c8e7d3c2a175710340"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "butterflyfish",
+  "variant": {
+   "finlet_type": 4
+  },
+  "sha256": "e0caa9f0b7a876eb97fca6aaaf7f0433e44ef9ecc37295c055773fa1a22cb463"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "butterflyfish",
+  "variant": {
+   "finlet_type": 5
+  },
+  "sha256": "97514dbe9eb97d737eb46e5732345edc339acb7eacce444f28ecb3a94834507f"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "butterflyfish",
+  "variant": {
+   "tail_type": 6
+  },
+  "sha256": "30c3ce6c003e967006e4559566a89067eb628070be8d743aeb3d1aa39e1d8d0d"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "butterflyfish",
+  "variant": {
+   "tail_type": 7
+  },
+  "sha256": "0536ef6f29774119cda4213e9cb675b15599f126af38ccf7bc976ad8e5e5ed77"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "butterflyfish",
+  "variant": {
+   "tail_type": 8
+  },
+  "sha256": "8ef284a3cb8472b60af880a946178238b15f9507fa92a2f855dfd2753a866203"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "butterflyfish",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 0,
+   "beard_length": 20
+  },
+  "sha256": "850d0eabd9fa74b33bdd5d26d28537076c076c79bc7cdb73271adade8820cb99"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "butterflyfish",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 1,
+   "beard_length": 20
+  },
+  "sha256": "d83ce2a52073383492aba788f388b54443968f7b15c62c78e8c7967582db77df"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "butterflyfish",
+  "variant": {
+   "has_moustache": 1,
+   "moustache_length": 30
+  },
+  "sha256": "06c1a304022de8b7c1b0052cd958a0011f78842a15060f9a561d6c41cdc75c5d"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "butterflyfish",
+  "variant": {
+   "lateral_line_type": 2,
+   "has_ocellus": 1
+  },
+  "sha256": "53fb6703701051f3611e1f40e943a072a7b1b57be1e976c8e7d3c2a175710340"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "butterflyfish",
+  "variant": {
+   "dorsal_texture_type": 1,
+   "wing_texture_type": 1,
+   "pelvic_texture_type": 1,
+   "anal_texture_type": 1
+  },
+  "sha256": "054a40de041f9526c1582e0b3f62137638d5249be179f8206c729cf1f0b102ec"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "moray",
+  "variant": {},
+  "sha256": "4a26682e0affdae698beccca0e6430f4b2771e97502bd32969cbf5610384c853"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "moray",
+  "variant": {
+   "finlet_type": 1
+  },
+  "sha256": "b6a6aacad490c9f352254feaec94ac26811454da529d1a603b7ebc85413b6163"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "moray",
+  "variant": {
+   "finlet_type": 2
+  },
+  "sha256": "71726ea94f120ba2a58c5dd996ebd394f64c4d88810103fbc52914d40094fbd0"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "moray",
+  "variant": {
+   "finlet_type": 3
+  },
+  "sha256": "4aa4a5b24e208e46914a9c30d7251d1795ae77487a1399ff0372e7677b65e99f"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "moray",
+  "variant": {
+   "finlet_type": 4
+  },
+  "sha256": "06cbb151b06a349c7c27fda0a43dcf06c150632d2f9faa66198d8802d563440c"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "moray",
+  "variant": {
+   "finlet_type": 5
+  },
+  "sha256": "4a26682e0affdae698beccca0e6430f4b2771e97502bd32969cbf5610384c853"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "moray",
+  "variant": {
+   "tail_type": 6
+  },
+  "sha256": "4a26682e0affdae698beccca0e6430f4b2771e97502bd32969cbf5610384c853"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "moray",
+  "variant": {
+   "tail_type": 7
+  },
+  "sha256": "4a26682e0affdae698beccca0e6430f4b2771e97502bd32969cbf5610384c853"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "moray",
+  "variant": {
+   "tail_type": 8
+  },
+  "sha256": "4a26682e0affdae698beccca0e6430f4b2771e97502bd32969cbf5610384c853"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "moray",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 0,
+   "beard_length": 20
+  },
+  "sha256": "60050a12120fb00ccd40e7e072996e46f0d2b50f11e621745ce2b6c6a97bfb76"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "moray",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 1,
+   "beard_length": 20
+  },
+  "sha256": "a2b39c5514cded93cc0b90a056fa4cb2c2a311a52af240a74d857dff77f6c5ad"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "moray",
+  "variant": {
+   "has_moustache": 1,
+   "moustache_length": 30
+  },
+  "sha256": "e4a0b8e2a419e36851f754f788131b918fb4f098b2ca73820019b8b639d52418"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "moray",
+  "variant": {
+   "lateral_line_type": 2,
+   "has_ocellus": 1
+  },
+  "sha256": "1ebc933154b70aa919d3d9f4dc9255b1cf2edc27f075663b039e1c563b46b154"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "moray",
+  "variant": {
+   "dorsal_texture_type": 1,
+   "wing_texture_type": 1,
+   "pelvic_texture_type": 1,
+   "anal_texture_type": 1
+  },
+  "sha256": "aafa46a2bdd80e8338c543080eab2872467468cbee30d016fec43ed8c4a2901d"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "pike",
+  "variant": {},
+  "sha256": "a8a2ca621d44d0086a259fd636030bf1025fa44c9db0e6d8e1c6407086b26c42"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "pike",
+  "variant": {
+   "finlet_type": 1
+  },
+  "sha256": "error"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "pike",
+  "variant": {
+   "finlet_type": 2
+  },
+  "sha256": "224bdfc7c49197779a4ea35ea73417bcf9593d7bd5e09832013c43f73785d413"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "pike",
+  "variant": {
+   "finlet_type": 3
+  },
+  "sha256": "a8a2ca621d44d0086a259fd636030bf1025fa44c9db0e6d8e1c6407086b26c42"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "pike",
+  "variant": {
+   "finlet_type": 4
+  },
+  "sha256": "260148a224a76275a61e6218812606f0898fe485d9da859289ad55f73223776f"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "pike",
+  "variant": {
+   "finlet_type": 5
+  },
+  "sha256": "38b97d8b71c8c0a36e20ab62cdad4342f4c07985e262cbaf0d78c62720843298"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "pike",
+  "variant": {
+   "tail_type": 6
+  },
+  "sha256": "d5df319c998fe8b553f7160d04c5b35971d3b6153ebcf3a92b525c43f9013031"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "pike",
+  "variant": {
+   "tail_type": 7
+  },
+  "sha256": "70ee98cccdc78af8409f92073b9bf2ebad4711fccd4381d9c66614878b060e63"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "pike",
+  "variant": {
+   "tail_type": 8
+  },
+  "sha256": "f03e3335e373c7896ea931a819739ac39bff4d8c7cb2d5fdfa98139c53aa1e42"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "pike",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 0,
+   "beard_length": 20
+  },
+  "sha256": "842d4c5f77a7a94298b8e2d113651cdabfc2f92550d2d89382c980be938f8cdb"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "pike",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 1,
+   "beard_length": 20
+  },
+  "sha256": "d83dd8dd8501293a0de366ca37df8f523c29db4268a20ce9bac604698ea72c2b"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "pike",
+  "variant": {
+   "has_moustache": 1,
+   "moustache_length": 30
+  },
+  "sha256": "9403784c4267554d1b91d49d41127867ed52f914838863e84615266933fd60cb"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "pike",
+  "variant": {
+   "lateral_line_type": 2,
+   "has_ocellus": 1
+  },
+  "sha256": "e31259b733eaee75cd0ee3f05395ee38af9b8154780c619671762057e926f0e9"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "pike",
+  "variant": {
+   "dorsal_texture_type": 1,
+   "wing_texture_type": 1,
+   "pelvic_texture_type": 1,
+   "anal_texture_type": 1
+  },
+  "sha256": "0be9bfa083fd970ab2009b47abb1caf849752d87b805e4d397751f3387c9bfb0"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "sturgeon",
+  "variant": {},
+  "sha256": "6eeac53ffb184359e1f59f78d5f999fd460c0091a13da9d059b49141f2eff2e8"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "sturgeon",
+  "variant": {
+   "finlet_type": 1
+  },
+  "sha256": "error"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "sturgeon",
+  "variant": {
+   "finlet_type": 2
+  },
+  "sha256": "52df6f1611faea2a3c6460af1513bc91bdc2564e23cca80606d53c0768cbdee6"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "sturgeon",
+  "variant": {
+   "finlet_type": 3
+  },
+  "sha256": "6eeac53ffb184359e1f59f78d5f999fd460c0091a13da9d059b49141f2eff2e8"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "sturgeon",
+  "variant": {
+   "finlet_type": 4
+  },
+  "sha256": "17432b6ea1b1f7b31a23552252b0adbf056d9c654b056d51f971f0ac3eb4dbac"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "sturgeon",
+  "variant": {
+   "finlet_type": 5
+  },
+  "sha256": "e0c3cea66b73b41de9c408dd9a558e2a09fec96927cbd5e6cff0703ebd3dba94"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "sturgeon",
+  "variant": {
+   "tail_type": 6
+  },
+  "sha256": "383a2f07b4602c10b75d7af6ef88bc7cbfd1231e77c21384cd3a7c624fa8762d"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "sturgeon",
+  "variant": {
+   "tail_type": 7
+  },
+  "sha256": "1318f4a4aaf450702603dcadb941ca65b800c7bafa609e4f72a974c713e9a31f"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "sturgeon",
+  "variant": {
+   "tail_type": 8
+  },
+  "sha256": "6eeac53ffb184359e1f59f78d5f999fd460c0091a13da9d059b49141f2eff2e8"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "sturgeon",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 0,
+   "beard_length": 20
+  },
+  "sha256": "051d06f5db8cebed84946e7a4e99f65f05df05207a5d6fe65213bd0994aeb674"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "sturgeon",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 1,
+   "beard_length": 20
+  },
+  "sha256": "51ef013f423589128ec369b6c2090954aecb855015ffee0ff4dd8ea21ec6b88a"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "sturgeon",
+  "variant": {
+   "has_moustache": 1,
+   "moustache_length": 30
+  },
+  "sha256": "96f26bc708c294f38214f65bfb4bb632ee448bf07841b2a5a951c490657808a5"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "sturgeon",
+  "variant": {
+   "lateral_line_type": 2,
+   "has_ocellus": 1
+  },
+  "sha256": "1943f70dfb1cacbd283362f4d37b1aa1fc6515ee492f4d426142386c6cd09347"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "sturgeon",
+  "variant": {
+   "dorsal_texture_type": 1,
+   "wing_texture_type": 1,
+   "pelvic_texture_type": 1,
+   "anal_texture_type": 1
+  },
+  "sha256": "2a04248d39b854fa768bb270e6143c62a81d0c2a84a7cbbff52981c6df9be6bb"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "lionfish",
+  "variant": {},
+  "sha256": "dba5aa77e6d6001643774fc5772bcdd30b12da8526a9dbae3327d40ddd0ede42"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "lionfish",
+  "variant": {
+   "finlet_type": 1
+  },
+  "sha256": "e7bdcdc6c0cf02a0b8c0188285c65bd6fd8d53433986c2074bf92843d33f842c"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "lionfish",
+  "variant": {
+   "finlet_type": 2
+  },
+  "sha256": "e09a802bdc6ce56b5d009ef9fb6418a8ff02d7f85b8aa8bca433171825055e2e"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "lionfish",
+  "variant": {
+   "finlet_type": 3
+  },
+  "sha256": "dba5aa77e6d6001643774fc5772bcdd30b12da8526a9dbae3327d40ddd0ede42"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "lionfish",
+  "variant": {
+   "finlet_type": 4
+  },
+  "sha256": "75351a7e1d6dadbec414fd486a9a307a2ef6fb94866208e80e7d20dd41932393"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "lionfish",
+  "variant": {
+   "finlet_type": 5
+  },
+  "sha256": "ca38db83bda867ef6c626bcd429636b52db33226e51c62b78cb547638edfbbd0"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "lionfish",
+  "variant": {
+   "tail_type": 6
+  },
+  "sha256": "1c91f34af9341b0b8fce1dbbaa06ca02636150be6bafd1da1aedd2ee33b4ca3c"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "lionfish",
+  "variant": {
+   "tail_type": 7
+  },
+  "sha256": "745c3034b87837997e4436c3f839049bf227ecf8f214da0ce30164e6cd3e5c9f"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "lionfish",
+  "variant": {
+   "tail_type": 8
+  },
+  "sha256": "1fc5065000e097b5404dd372140a55b840e8eb5610f00c5bd017982e4c904206"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "lionfish",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 0,
+   "beard_length": 20
+  },
+  "sha256": "6185f2615b5a588b7af0a9951877ed5d3c2339b97b00b373467354db0a2448e9"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "lionfish",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 1,
+   "beard_length": 20
+  },
+  "sha256": "663e63b3c97986e054635bac18861fabc635da56a2dfbb9aa8c43dfb65490763"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "lionfish",
+  "variant": {
+   "has_moustache": 1,
+   "moustache_length": 30
+  },
+  "sha256": "4a905599fa08168e6ec91297a5e307fb082c600e211e193ac160f6947c4715a6"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "lionfish",
+  "variant": {
+   "lateral_line_type": 2,
+   "has_ocellus": 1
+  },
+  "sha256": "03598b92988cb4c40050d39841ad76fe821640bc7230eeab06208070da69bd8b"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "lionfish",
+  "variant": {
+   "dorsal_texture_type": 1,
+   "wing_texture_type": 1,
+   "pelvic_texture_type": 1,
+   "anal_texture_type": 1
+  },
+  "sha256": "5ec1736da74b03149cc76a66519e182a26cfd9c59d76b197c126ebcfd54696b1"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "catfish",
+  "variant": {},
+  "sha256": "8fa9b9ae6f82d212c1d01bdca7cf6a41d3a48b2401d21891665a3dab2c2fdac1"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "catfish",
+  "variant": {
+   "finlet_type": 1
+  },
+  "sha256": "b5f3fac22f25b1636fcb114c8c133d8d348b6048de0fffca3ab0982359936c9c"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "catfish",
+  "variant": {
+   "finlet_type": 2
+  },
+  "sha256": "8fa9b9ae6f82d212c1d01bdca7cf6a41d3a48b2401d21891665a3dab2c2fdac1"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "catfish",
+  "variant": {
+   "finlet_type": 3
+  },
+  "sha256": "51dab42bc2feeb78f278b5b7ab54d724a615f2446b9f504186c3bf4e3c8f79d5"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "catfish",
+  "variant": {
+   "finlet_type": 4
+  },
+  "sha256": "eabd19f0de85b51667f4574050a73118bcf8c4a7d01a33deb6afb988b588e99f"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "catfish",
+  "variant": {
+   "finlet_type": 5
+  },
+  "sha256": "c70e33717a11e0adf89033745149a014b62df6ccac17f12a874e175a7c25b095"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "catfish",
+  "variant": {
+   "tail_type": 6
+  },
+  "sha256": "d5dcb2cd6c96868539dd1554303c7f6be9606ce70f791ffa9f3e40ef3a0745c7"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "catfish",
+  "variant": {
+   "tail_type": 7
+  },
+  "sha256": "7cf380e1ecfe2d0307aa5a84cfba5544066d6d649b1889008b2de85773852b15"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "catfish",
+  "variant": {
+   "tail_type": 8
+  },
+  "sha256": "293e2d3f061b962572a510560a9a50ec3034855f387bdea0cec83316a50b58b6"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "catfish",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 0,
+   "beard_length": 20
+  },
+  "sha256": "3b7bb6b7c0e1d58f7c1ee83eb011262e705df56b0f24367bba0c788dd84bc0af"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "catfish",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 1,
+   "beard_length": 20
+  },
+  "sha256": "5629754a5b255867d3e96629921422ed1929038d554d2dba8f016086bda51f1a"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "catfish",
+  "variant": {
+   "has_moustache": 1,
+   "moustache_length": 30
+  },
+  "sha256": "29b1998714cac8f019440d1f84f6eb276151c0ec9ffe31bf657673f3331c1fa0"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "catfish",
+  "variant": {
+   "lateral_line_type": 2,
+   "has_ocellus": 1
+  },
+  "sha256": "55095deda496e23efeeb297e249b66f1364a72b3aa3353e0a6e6c85376ad471e"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "catfish",
+  "variant": {
+   "dorsal_texture_type": 1,
+   "wing_texture_type": 1,
+   "pelvic_texture_type": 1,
+   "anal_texture_type": 1
+  },
+  "sha256": "ef2dd6d444dbd60d299d66d00bb55742893bfa67a029429133c1023d6315d6f7"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "gar",
+  "variant": {},
+  "sha256": "76a7f444a0b8087d719fd33593dd64bc4ab282f9c08f86b493bd30c9efbc2566"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "gar",
+  "variant": {
+   "finlet_type": 1
+  },
+  "sha256": "error"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "gar",
+  "variant": {
+   "finlet_type": 2
+  },
+  "sha256": "238106103d003c0f486035db5b803bd364c39f36fb05af2aa11f0d0cbcc5b3e7"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "gar",
+  "variant": {
+   "finlet_type": 3
+  },
+  "sha256": "76a7f444a0b8087d719fd33593dd64bc4ab282f9c08f86b493bd30c9efbc2566"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "gar",
+  "variant": {
+   "finlet_type": 4
+  },
+  "sha256": "1435ecba21e059820328b6c0b81546c9a694212be58af3c9498fb349ccc0766c"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "gar",
+  "variant": {
+   "finlet_type": 5
+  },
+  "sha256": "96bedec94962101e0ee5bab158541b2d012f41b9aa8031707d355918e486eaa1"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "gar",
+  "variant": {
+   "tail_type": 6
+  },
+  "sha256": "9c6f5c73bae4f8e6e1d502036412660c2291e5252d0b3fcd799b812eed4628a8"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "gar",
+  "variant": {
+   "tail_type": 7
+  },
+  "sha256": "9795b0bb0094dd5aa6283c100289f24ea287e8d5ff2fa9f6002310f22ef9cdb1"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "gar",
+  "variant": {
+   "tail_type": 8
+  },
+  "sha256": "8693ca3dc9225ddae8b712b559205017891e6bc6d87b0a25e0690ae776b8cd33"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "gar",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 0,
+   "beard_length": 20
+  },
+  "sha256": "ca37e2932b0ec8c7ccdca5d0ae20da65ad1e94a1a76de98540e7068cfb608b8a"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "gar",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 1,
+   "beard_length": 20
+  },
+  "sha256": "1039f9e7558eb6e58bf847a2095b7f72046532d1db5c96c396265114faf0876a"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "gar",
+  "variant": {
+   "has_moustache": 1,
+   "moustache_length": 30
+  },
+  "sha256": "8561da277839dbea8f65acfb41bd54f7381e0720de4a995d8822985c873c9e56"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "gar",
+  "variant": {
+   "lateral_line_type": 2,
+   "has_ocellus": 1
+  },
+  "sha256": "bd7f273491393a81596f70501cd02c69f486dbee44f38de2e2eff7badf64793b"
+ },
+ {
+  "seed": "Spec A",
+  "preset": "gar",
+  "variant": {
+   "dorsal_texture_type": 1,
+   "wing_texture_type": 1,
+   "pelvic_texture_type": 1,
+   "anal_texture_type": 1
+  },
+  "sha256": "708f230e0f986117f0955408e2934008ba6206f0c765ee3afdae419087aa0c87"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "procedural",
+  "variant": {},
+  "sha256": "73b462a1fd5994824d4824ca05244c4e99de99a880f7a58091371395b03cebcc"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "procedural",
+  "variant": {
+   "finlet_type": 1
+  },
+  "sha256": "73b462a1fd5994824d4824ca05244c4e99de99a880f7a58091371395b03cebcc"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "procedural",
+  "variant": {
+   "finlet_type": 2
+  },
+  "sha256": "92fd461b9ddadb03bda7afe70caed64ab652ed72212a0bfdd4c80c66e02708bd"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "procedural",
+  "variant": {
+   "finlet_type": 3
+  },
+  "sha256": "0450b44143aa13fa17cbc40ad3d28fb6c92ab0dd5e4fb245d123e70a7c2caff8"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "procedural",
+  "variant": {
+   "finlet_type": 4
+  },
+  "sha256": "ab37b867610953954aaf5695ea75f2bc8d961d0525201d6f3f3da7141db2e01b"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "procedural",
+  "variant": {
+   "finlet_type": 5
+  },
+  "sha256": "a43a2590142de9a376b6604d01fc40295568e91101c4add59a16517ac1e3db39"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "procedural",
+  "variant": {
+   "tail_type": 6
+  },
+  "sha256": "7e70e49224e8236d941cc82d4149a9da78b267418b3060daf43a0c7fcb1c810f"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "procedural",
+  "variant": {
+   "tail_type": 7
+  },
+  "sha256": "7130c7b2b1fa74740785d2dbaa663553cc9b824042b35e8118351c153580ffb3"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "procedural",
+  "variant": {
+   "tail_type": 8
+  },
+  "sha256": "14ce91c40794a1ab4e28b3649a7a39b8f1ba0fc139bf2d685b9f1b1450053b9d"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "procedural",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 0,
+   "beard_length": 20
+  },
+  "sha256": "2f6d1dc5632f46cba8118cd88f3b9dfe7b59b6705886d67fc9a26bef1e457199"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "procedural",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 1,
+   "beard_length": 20
+  },
+  "sha256": "6934c035486ea16bf95c40ebc6b22187a1195f5790974c64129964943f4ed5ab"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "procedural",
+  "variant": {
+   "has_moustache": 1,
+   "moustache_length": 30
+  },
+  "sha256": "56fca5ea8b84b67ceca15119799352e7ebcb4eb18af45d08b94be36ea519394a"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "procedural",
+  "variant": {
+   "lateral_line_type": 2,
+   "has_ocellus": 1
+  },
+  "sha256": "1a47b1546e89236f52944b60263993a413f63ceed37a81549c74ed1a417ab686"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "procedural",
+  "variant": {
+   "dorsal_texture_type": 1,
+   "wing_texture_type": 1,
+   "pelvic_texture_type": 1,
+   "anal_texture_type": 1
+  },
+  "sha256": "2df4bac5a91e4192bb877552f278ff6bc428ff9325454f0508e0c1954a52ec0c"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "explorer",
+  "variant": {},
+  "sha256": "8dd5c48671288b7455739be6dd69c9d21d1db68540dfa137061a6e29b22e8b06"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "explorer",
+  "variant": {
+   "finlet_type": 1
+  },
+  "sha256": "b27093585ca6190d446932610ab2db19ab455369d138d7401b131593380b588b"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "explorer",
+  "variant": {
+   "finlet_type": 2
+  },
+  "sha256": "efc68b0de25eb9d6a9ff44ec3de35faaa871fa60bb3427068ebebb58473f779b"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "explorer",
+  "variant": {
+   "finlet_type": 3
+  },
+  "sha256": "07c425e16db88a7be664767e255dcf897f0acd83b26adee014043d284c70bf59"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "explorer",
+  "variant": {
+   "finlet_type": 4
+  },
+  "sha256": "8dd5c48671288b7455739be6dd69c9d21d1db68540dfa137061a6e29b22e8b06"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "explorer",
+  "variant": {
+   "finlet_type": 5
+  },
+  "sha256": "e02d507c50842e081b620103fe63c21fe0c85a53d3c6c615edb549d567a6b4f2"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "explorer",
+  "variant": {
+   "tail_type": 6
+  },
+  "sha256": "04ccd819c9ed1bc7974f2e8b57ac9aeab2426b9d3a5a10a6ad7479b137217e59"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "explorer",
+  "variant": {
+   "tail_type": 7
+  },
+  "sha256": "b25b6b0ff7eb30e0d6413845b0344c4f84c754202e412c8f7152011645704afa"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "explorer",
+  "variant": {
+   "tail_type": 8
+  },
+  "sha256": "293d96ea4d41da2d80f00179b2728e356d7638b8c514e5c58c3bcc2a6f156bf0"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "explorer",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 0,
+   "beard_length": 20
+  },
+  "sha256": "078724784b601249a99e2af8d6d7e2bd6f65a7ddb74d56fcaaf1bcab09625200"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "explorer",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 1,
+   "beard_length": 20
+  },
+  "sha256": "67c2a1ec5d6e730ad8b5c1aba02f034d79f5736f0bb3e14a347eeb69bb6c6630"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "explorer",
+  "variant": {
+   "has_moustache": 1,
+   "moustache_length": 30
+  },
+  "sha256": "60ab8548c37bbe68ea75bdf1f3db29435800c539301c32973f781aaaef0c9690"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "explorer",
+  "variant": {
+   "lateral_line_type": 2,
+   "has_ocellus": 1
+  },
+  "sha256": "f30b20f91ab9db173431c1810c3cab84ea72dc0febf8cd41ab3b38fd1d7dc52a"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "explorer",
+  "variant": {
+   "dorsal_texture_type": 1,
+   "wing_texture_type": 1,
+   "pelvic_texture_type": 1,
+   "anal_texture_type": 1
+  },
+  "sha256": "94c200b2150ee4f04a3f5867337ffa70062e519b37037574209b239544bb93f9"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "tuna",
+  "variant": {},
+  "sha256": "e9f484275b94c1996b2155e8d84366fb9c5c81d55db69971b08cbd91a4a82ae7"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "tuna",
+  "variant": {
+   "finlet_type": 1
+  },
+  "sha256": "666d722f2566fc87177df8398c9454661689c6b74c6eb34e24d3cb50f83c9a8b"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "tuna",
+  "variant": {
+   "finlet_type": 2
+  },
+  "sha256": "9e38cc75b61f4f4567aa72a2adbccc849c77598e9cf8dad80f1cfc079deae9f5"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "tuna",
+  "variant": {
+   "finlet_type": 3
+  },
+  "sha256": "243a512a60ca62d821391a2617a74d5be177599cf333109c58263061da7376d1"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "tuna",
+  "variant": {
+   "finlet_type": 4
+  },
+  "sha256": "e9f484275b94c1996b2155e8d84366fb9c5c81d55db69971b08cbd91a4a82ae7"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "tuna",
+  "variant": {
+   "finlet_type": 5
+  },
+  "sha256": "6c902ccd5eda9cf44efbfecaf12a26a4ca9cca33fa57abaacce4ac191fbf7dd0"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "tuna",
+  "variant": {
+   "tail_type": 6
+  },
+  "sha256": "eb21587c591e3f46f12c3f293fb6f40a2c95df7a5542f62f9842c5b38259e5de"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "tuna",
+  "variant": {
+   "tail_type": 7
+  },
+  "sha256": "99593e8050ade47d77bd6224dc5cda6b2c199c173342e4bd92cc87b88eea2fd5"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "tuna",
+  "variant": {
+   "tail_type": 8
+  },
+  "sha256": "d7ad7b166ddac5b3c955cee3aa890186c4e3906aeb7dbc5e0f7b0f402b1e990e"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "tuna",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 0,
+   "beard_length": 20
+  },
+  "sha256": "6685f714dc2ac8c1541f1a91bdec6a810e48065214c655908b26d85262ce04c6"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "tuna",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 1,
+   "beard_length": 20
+  },
+  "sha256": "a4685d9feba1e6e6147a84c153015def6d8d81c39bdf07f59b2f4d35fb0ef189"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "tuna",
+  "variant": {
+   "has_moustache": 1,
+   "moustache_length": 30
+  },
+  "sha256": "22b1770fce1084923b3f6afe9765175b69ce839ed094374afd83f715a435a64e"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "tuna",
+  "variant": {
+   "lateral_line_type": 2,
+   "has_ocellus": 1
+  },
+  "sha256": "da20a0f5a592a319481713448ba85d930891276f7b660ad6be08779f16efc662"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "tuna",
+  "variant": {
+   "dorsal_texture_type": 1,
+   "wing_texture_type": 1,
+   "pelvic_texture_type": 1,
+   "anal_texture_type": 1
+  },
+  "sha256": "a39112912d39c77aa730f6d3b8e0fd96b12cee8a9985d0a5c15df1a5e2b9151b"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "butterflyfish",
+  "variant": {},
+  "sha256": "ab30074e88f314b2729fd99af6362f78b524a8f94380afce254424405fb3675c"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "butterflyfish",
+  "variant": {
+   "finlet_type": 1
+  },
+  "sha256": "aed67c768e5980cdb63c7c357c6a08fae1d4a326ff4c33b7b38438f367afc0cb"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "butterflyfish",
+  "variant": {
+   "finlet_type": 2
+  },
+  "sha256": "6ad4ae4e786321b80a55fda94a27f7fbd73f9bceece5afd334ea74060d862499"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "butterflyfish",
+  "variant": {
+   "finlet_type": 3
+  },
+  "sha256": "ab30074e88f314b2729fd99af6362f78b524a8f94380afce254424405fb3675c"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "butterflyfish",
+  "variant": {
+   "finlet_type": 4
+  },
+  "sha256": "62ff3346181b9c48aac70a1477fec538a4be440e6e9525464be931b25adc7d1e"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "butterflyfish",
+  "variant": {
+   "finlet_type": 5
+  },
+  "sha256": "a4c02e2bd4cc51f67556b4f22df50260c2cabeb4471f251dbce8a91e3f279064"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "butterflyfish",
+  "variant": {
+   "tail_type": 6
+  },
+  "sha256": "027f572c141fe5957986953a11abe0e7923c8f6ae7a672de8fff325b696c81e1"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "butterflyfish",
+  "variant": {
+   "tail_type": 7
+  },
+  "sha256": "868e24b3f55fd68b8f1e3c6cb8e61d1b1086c5864c07c589a345a49b496a82b0"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "butterflyfish",
+  "variant": {
+   "tail_type": 8
+  },
+  "sha256": "6ece6384f3223b50fd5b4514c89a9bbccf5da6e0efc8d275a40b8bccafc8cc0d"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "butterflyfish",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 0,
+   "beard_length": 20
+  },
+  "sha256": "83f968496171fb27d909ec65a45ffeb0bdbec36f3347d71d136af18a2d5349fb"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "butterflyfish",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 1,
+   "beard_length": 20
+  },
+  "sha256": "92e021ab1376676542c30914d71fba4db6de5109286ff4314c319e4d03c72e9e"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "butterflyfish",
+  "variant": {
+   "has_moustache": 1,
+   "moustache_length": 30
+  },
+  "sha256": "fe1e48acd629684f9ef1b613f5359f4f888c3763d086b59adf1f337f03e5615e"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "butterflyfish",
+  "variant": {
+   "lateral_line_type": 2,
+   "has_ocellus": 1
+  },
+  "sha256": "ab30074e88f314b2729fd99af6362f78b524a8f94380afce254424405fb3675c"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "butterflyfish",
+  "variant": {
+   "dorsal_texture_type": 1,
+   "wing_texture_type": 1,
+   "pelvic_texture_type": 1,
+   "anal_texture_type": 1
+  },
+  "sha256": "b62589e79e68e7ab17e1bd240ceb0a1ce6d06d9862b205adef40aa2c8b179c18"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "moray",
+  "variant": {},
+  "sha256": "703c68d86e656b9c0717ccd869ea894c393f14a47dd720674eb3d5edc692cf0a"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "moray",
+  "variant": {
+   "finlet_type": 1
+  },
+  "sha256": "3b151bdd3f6610c2f21f94f62669778c695b3b1cc6c577c1f51aef215fb9c216"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "moray",
+  "variant": {
+   "finlet_type": 2
+  },
+  "sha256": "9ca28b11c039060772eab608c80ba246bce9db9e8975cde253808309fb2b083f"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "moray",
+  "variant": {
+   "finlet_type": 3
+  },
+  "sha256": "96bfc37e20099a777217454786f940b9cf2ba9c4698a0fa6dfe9ef82e74f97ae"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "moray",
+  "variant": {
+   "finlet_type": 4
+  },
+  "sha256": "fa171569bd01c38d3e71321e993c9419b1f00a52d03d984de8d7abfdedb7186c"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "moray",
+  "variant": {
+   "finlet_type": 5
+  },
+  "sha256": "703c68d86e656b9c0717ccd869ea894c393f14a47dd720674eb3d5edc692cf0a"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "moray",
+  "variant": {
+   "tail_type": 6
+  },
+  "sha256": "703c68d86e656b9c0717ccd869ea894c393f14a47dd720674eb3d5edc692cf0a"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "moray",
+  "variant": {
+   "tail_type": 7
+  },
+  "sha256": "703c68d86e656b9c0717ccd869ea894c393f14a47dd720674eb3d5edc692cf0a"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "moray",
+  "variant": {
+   "tail_type": 8
+  },
+  "sha256": "703c68d86e656b9c0717ccd869ea894c393f14a47dd720674eb3d5edc692cf0a"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "moray",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 0,
+   "beard_length": 20
+  },
+  "sha256": "634225343ebf4074e2c8111677270ce2d555d088af9aa09aa26d4abefcad21ee"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "moray",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 1,
+   "beard_length": 20
+  },
+  "sha256": "176b73546a772f76727842bb7d0534bba7e60e5412abdf88833c46aecf167e08"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "moray",
+  "variant": {
+   "has_moustache": 1,
+   "moustache_length": 30
+  },
+  "sha256": "5af6a434ea4972fa323f6ab55716596fbf4dc65623d900b73d42d90dc6dd4c53"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "moray",
+  "variant": {
+   "lateral_line_type": 2,
+   "has_ocellus": 1
+  },
+  "sha256": "2290eaef02af0e9f80f9b783f602fdc85f4dd66bad5698c61252762af1df171f"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "moray",
+  "variant": {
+   "dorsal_texture_type": 1,
+   "wing_texture_type": 1,
+   "pelvic_texture_type": 1,
+   "anal_texture_type": 1
+  },
+  "sha256": "518c92e868ea8510594eaad5be7e8e2d9ddf7df49cac12158b20b210915b87f4"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "pike",
+  "variant": {},
+  "sha256": "c8738f9b8229e1bfcf3164b737e3ce10d8ff63cc0ca36b7971b75d8cff0d0328"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "pike",
+  "variant": {
+   "finlet_type": 1
+  },
+  "sha256": "error"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "pike",
+  "variant": {
+   "finlet_type": 2
+  },
+  "sha256": "d0e7c58b88e45b68d1416c3b14e9cfe77dd0e26be9e2186c4b088b81b013f64d"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "pike",
+  "variant": {
+   "finlet_type": 3
+  },
+  "sha256": "c8738f9b8229e1bfcf3164b737e3ce10d8ff63cc0ca36b7971b75d8cff0d0328"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "pike",
+  "variant": {
+   "finlet_type": 4
+  },
+  "sha256": "2660511a3a1f40dfc57b8ad6c04466a96c4d79566f5e2785cfe3f82aa874401b"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "pike",
+  "variant": {
+   "finlet_type": 5
+  },
+  "sha256": "e20bf4853cea3c02451c03b18981d64652f5fd6f038043676e7ca4119f83061c"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "pike",
+  "variant": {
+   "tail_type": 6
+  },
+  "sha256": "fdd7716a15ffbeded85ff0181023c153b8cc0ce8d4c649081fe0697524ab8c73"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "pike",
+  "variant": {
+   "tail_type": 7
+  },
+  "sha256": "5b86541d64821330545ff70b6ac009d176e8b46fdee2a92c756197e3d3c4a15f"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "pike",
+  "variant": {
+   "tail_type": 8
+  },
+  "sha256": "f85fcbb3768b8b259292c07ced45b43d44fcde8b4d3362b79a443d8cad356a83"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "pike",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 0,
+   "beard_length": 20
+  },
+  "sha256": "678a1c5339aa0abf0f8a419cd7211229f5d2d86047252c6794a951a2ffc36446"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "pike",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 1,
+   "beard_length": 20
+  },
+  "sha256": "3c385b6aac4a3a3f76e07684edec01fcbf812bd2c77f6cf00844870851566820"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "pike",
+  "variant": {
+   "has_moustache": 1,
+   "moustache_length": 30
+  },
+  "sha256": "0d6d32e62140159c9b4621b9ab57d5f7a0e863b87f60cb5310d8f37d45f79c49"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "pike",
+  "variant": {
+   "lateral_line_type": 2,
+   "has_ocellus": 1
+  },
+  "sha256": "a296545892ddbaa01a8f3c056f0f1f677d3d7471b82798e9588875a3875f69b9"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "pike",
+  "variant": {
+   "dorsal_texture_type": 1,
+   "wing_texture_type": 1,
+   "pelvic_texture_type": 1,
+   "anal_texture_type": 1
+  },
+  "sha256": "da2f9e351e1dc50028da6780c0286db25af13b0a34cfe80b54331f34a1402767"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "sturgeon",
+  "variant": {},
+  "sha256": "193cdca5f8a778998873ac22e3e574d74575c733a11a3ea9c8fb4aefac1d907e"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "sturgeon",
+  "variant": {
+   "finlet_type": 1
+  },
+  "sha256": "8a424ad09a913e357778da9a0a73a6058132c771bc658d7f05a73a1ef1eac617"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "sturgeon",
+  "variant": {
+   "finlet_type": 2
+  },
+  "sha256": "326391ad08b1f57ea49521f5d8d81baba64d97416a23754c990efcc75fd2f954"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "sturgeon",
+  "variant": {
+   "finlet_type": 3
+  },
+  "sha256": "8e7e8302533f492d80bee0e1bd72e4e9fbbac02d43f7fc217bd51beb280d22d0"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "sturgeon",
+  "variant": {
+   "finlet_type": 4
+  },
+  "sha256": "839c7f6b1d2aa1fa2fd1806c5a07d1b7c3a15daaf0e386995fb0b188a07c575a"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "sturgeon",
+  "variant": {
+   "finlet_type": 5
+  },
+  "sha256": "2672bd0c92b0cf06b3039b84b11f1dfc50b4ce5e4877d90dbe95d775e7e81d5d"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "sturgeon",
+  "variant": {
+   "tail_type": 6
+  },
+  "sha256": "94c7bea3712d9ce27e8121529edc631f13a47feeb553796477ac4b7e8e568132"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "sturgeon",
+  "variant": {
+   "tail_type": 7
+  },
+  "sha256": "ffb8eb1bcb918b01d57d345e319c0fed980e7bbdb3b79ad6d8a70cea45480fe1"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "sturgeon",
+  "variant": {
+   "tail_type": 8
+  },
+  "sha256": "193cdca5f8a778998873ac22e3e574d74575c733a11a3ea9c8fb4aefac1d907e"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "sturgeon",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 0,
+   "beard_length": 20
+  },
+  "sha256": "c75e74f6c53de6a46e4127a498ffac53af9d9418538664e6ee3df329edd78721"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "sturgeon",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 1,
+   "beard_length": 20
+  },
+  "sha256": "e6d040ab3a09422bd125a094ba796f39df42a3891761fb2e5053628de7d5db2c"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "sturgeon",
+  "variant": {
+   "has_moustache": 1,
+   "moustache_length": 30
+  },
+  "sha256": "1975f0cdf4c59870350d5a56ed77620f34bf817da52a0209a4efefb3690b2c57"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "sturgeon",
+  "variant": {
+   "lateral_line_type": 2,
+   "has_ocellus": 1
+  },
+  "sha256": "7f3f4ce5509e641152038993dcb9fe0e853e8b6815590d38a784a3921899a7da"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "sturgeon",
+  "variant": {
+   "dorsal_texture_type": 1,
+   "wing_texture_type": 1,
+   "pelvic_texture_type": 1,
+   "anal_texture_type": 1
+  },
+  "sha256": "a4cdcc7a7737eafe8001c4c2094ca5ead7b050a4a6ef6a9acbd89f43d2f8edcd"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "lionfish",
+  "variant": {},
+  "sha256": "cf4417e737c540d10e6fcdb7840a34637713161c35845ccf4f1e58e94d14ee5c"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "lionfish",
+  "variant": {
+   "finlet_type": 1
+  },
+  "sha256": "e5ef1b08daf47ddd4daddf241e23135f697a38a0db7bb931d64ac17c470db7d4"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "lionfish",
+  "variant": {
+   "finlet_type": 2
+  },
+  "sha256": "9ce2f46a7e6cc9b22f200f9781413334bcf0dd9741672e3ed5797d910dbaf594"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "lionfish",
+  "variant": {
+   "finlet_type": 3
+  },
+  "sha256": "cf4417e737c540d10e6fcdb7840a34637713161c35845ccf4f1e58e94d14ee5c"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "lionfish",
+  "variant": {
+   "finlet_type": 4
+  },
+  "sha256": "0a54944a4c0a60543090dee49616906ad1df7a255d72e3fca04522b24095e666"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "lionfish",
+  "variant": {
+   "finlet_type": 5
+  },
+  "sha256": "2ccf4df939175b42641cedd4115613b2926efc746e0620fdba0cac1a7e6f580d"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "lionfish",
+  "variant": {
+   "tail_type": 6
+  },
+  "sha256": "b9d6a4d0b2a647c2121ee5b0f163845e55d677eaeade73580d7d46dd6375bf0a"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "lionfish",
+  "variant": {
+   "tail_type": 7
+  },
+  "sha256": "f0bed70082bf78a9245954aae3c0e7819a7a55514ee0d173066ee22a731ed9c3"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "lionfish",
+  "variant": {
+   "tail_type": 8
+  },
+  "sha256": "aa0841eb71d8cb7e90b793244d019fe550455a2074aac851900efd0570973250"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "lionfish",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 0,
+   "beard_length": 20
+  },
+  "sha256": "42ec93216548927aaaee6d0d14263548ee72d1203454adda59bef74cd0a51bce"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "lionfish",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 1,
+   "beard_length": 20
+  },
+  "sha256": "ff300f6cb285346ae4605277669de177a3b00d8cd024584af4fdf1f5e307bff6"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "lionfish",
+  "variant": {
+   "has_moustache": 1,
+   "moustache_length": 30
+  },
+  "sha256": "0d66e6d86eb04e4cfa55a90224d590ed50d89c3fb05e649577ea32f7f3507ecc"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "lionfish",
+  "variant": {
+   "lateral_line_type": 2,
+   "has_ocellus": 1
+  },
+  "sha256": "8b39b2fd1c3e59c9293d9b3d512df68592abb2370ea83daa56af7172938ea256"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "lionfish",
+  "variant": {
+   "dorsal_texture_type": 1,
+   "wing_texture_type": 1,
+   "pelvic_texture_type": 1,
+   "anal_texture_type": 1
+  },
+  "sha256": "5c468097ee285af4e56dd7a9c84dce80a086963f19b87fa976890b913e419ac9"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "catfish",
+  "variant": {},
+  "sha256": "3d7fd28ff27176927bb04d763c1a5e91dce5b1fc893681df10bbc368f7308fc7"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "catfish",
+  "variant": {
+   "finlet_type": 1
+  },
+  "sha256": "737a8e520bb6a59eed5f5c78791be3319880de8023fc3c2691cf9d52694c9e79"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "catfish",
+  "variant": {
+   "finlet_type": 2
+  },
+  "sha256": "3d7fd28ff27176927bb04d763c1a5e91dce5b1fc893681df10bbc368f7308fc7"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "catfish",
+  "variant": {
+   "finlet_type": 3
+  },
+  "sha256": "5561531b6ca0a43205fc58c5cc452a3abb5d071fe3e02da0e2ff307d16fc16e0"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "catfish",
+  "variant": {
+   "finlet_type": 4
+  },
+  "sha256": "7865c4d3b03821b12db852bc5cb851ba1e02e884086b89a6a882e939cb79434d"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "catfish",
+  "variant": {
+   "finlet_type": 5
+  },
+  "sha256": "84f8cdc30f1e5d193d1ad759a33beda4272fef4b967d4c7e46b55465b9a9f14e"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "catfish",
+  "variant": {
+   "tail_type": 6
+  },
+  "sha256": "73206668e5a78fbc3447da4786dc91f99db1bdfde9e2b187bdd98a8c2c36a57c"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "catfish",
+  "variant": {
+   "tail_type": 7
+  },
+  "sha256": "3cae53d9aeea92f095236d4e601f4a8c4bcfec6d18a2bd462cb4e243f158d2b7"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "catfish",
+  "variant": {
+   "tail_type": 8
+  },
+  "sha256": "acc7280580a87ace43c1459d473e0fe8416feef1e541e4f7cee0bb7b2e3b8869"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "catfish",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 0,
+   "beard_length": 20
+  },
+  "sha256": "2bc55fdcfcd1075fef095a189b59a42199f71f83fdf0627c87cee4e5a2109bcc"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "catfish",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 1,
+   "beard_length": 20
+  },
+  "sha256": "e3cac3e0e3e7e28c6887b32b653c7a49430c53132f20086cd899115f36d13fad"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "catfish",
+  "variant": {
+   "has_moustache": 1,
+   "moustache_length": 30
+  },
+  "sha256": "777f09e4308975ffc8fc26a1b5e95d0c2ef3e12c670aad1454462b6a5bf0587b"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "catfish",
+  "variant": {
+   "lateral_line_type": 2,
+   "has_ocellus": 1
+  },
+  "sha256": "2de4afe49939ae89901d73a735d5be14be5dc525ca69fb580e62f497dfbb2408"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "catfish",
+  "variant": {
+   "dorsal_texture_type": 1,
+   "wing_texture_type": 1,
+   "pelvic_texture_type": 1,
+   "anal_texture_type": 1
+  },
+  "sha256": "f62d4d669fd1e66b078b5b42d1c2157725928901d20a9caeb61df39e55eb772e"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "gar",
+  "variant": {},
+  "sha256": "e07e3b1d99879ce443839a7f14e984919a4f3080e2f527a7a8a106e714e4b2a4"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "gar",
+  "variant": {
+   "finlet_type": 1
+  },
+  "sha256": "8cd4404c6afbe7a5bfa8a9eadc65381adb03ebbfb4fb02195bf3e86eaaca1f88"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "gar",
+  "variant": {
+   "finlet_type": 2
+  },
+  "sha256": "166d6d7ff1e1e39d0565545364fc994a3694492f278fbd473ee0b22e610262b1"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "gar",
+  "variant": {
+   "finlet_type": 3
+  },
+  "sha256": "e07e3b1d99879ce443839a7f14e984919a4f3080e2f527a7a8a106e714e4b2a4"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "gar",
+  "variant": {
+   "finlet_type": 4
+  },
+  "sha256": "907df674e71604ec4c53209864e5b8c73d5970a87a494435d25168581b4c411c"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "gar",
+  "variant": {
+   "finlet_type": 5
+  },
+  "sha256": "8f372f24993c1d1e9ebcc799073a54a46875bb169f566c2f9dbf46e4b66bafed"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "gar",
+  "variant": {
+   "tail_type": 6
+  },
+  "sha256": "d732728f9d469560a58e8075d1bc76bb997b498f0c4f58121753aca2fc5ea0de"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "gar",
+  "variant": {
+   "tail_type": 7
+  },
+  "sha256": "41a1e1517b90193fac1d46b4b05b147b9d8ef38cfad30d5d2687dfc93f987580"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "gar",
+  "variant": {
+   "tail_type": 8
+  },
+  "sha256": "4c3224439e69b80eb53e1997d5490e6a9423da2f3528f1f2bed505fa9889ef45"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "gar",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 0,
+   "beard_length": 20
+  },
+  "sha256": "023cb72755d5893e963e4d8217d2eae1d0e4a9c6ce43227422f2965e3e36097b"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "gar",
+  "variant": {
+   "has_beard": 1,
+   "barbel_type": 1,
+   "beard_length": 20
+  },
+  "sha256": "ae5ad61d189a367176113b7ab56b917a14df0060f1b00a9a73aa070e646e4a26"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "gar",
+  "variant": {
+   "has_moustache": 1,
+   "moustache_length": 30
+  },
+  "sha256": "8a1efdc0d4ff7245a83c3efcc52fc8cda962e31ff7022aca740276ef09d5f94a"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "gar",
+  "variant": {
+   "lateral_line_type": 2,
+   "has_ocellus": 1
+  },
+  "sha256": "a0a8f6cf736634ff20e6e66a0648fea5adc924f890d114d78720afb4799d1136"
+ },
+ {
+  "seed": "Spec B",
+  "preset": "gar",
+  "variant": {
+   "dorsal_texture_type": 1,
+   "wing_texture_type": 1,
+   "pelvic_texture_type": 1,
+   "anal_texture_type": 1
+  },
+  "sha256": "bae4ee74505c46955ff6c4d308120e6829cc82c99cfee0276e6c6204cb200c29"
+ }
+]

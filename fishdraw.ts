@@ -1,6 +1,6 @@
 import { resolveTraits, traitById, type FishTraitExtensions } from './traits/index.ts';
-import { bodyFrame, type TraitContext } from './traits/types.ts';
-import { lateralLine, ocellusMask } from './traits/markings.ts';
+import { bodyFrame, type FinGeometry, type TraitContext } from './traits/types.ts';
+import { lateralLineParts, ocellusMask, ocellusSpot } from './traits/markings.ts';
 import { ribbonFin } from './traits/anatomy.ts';
 
 /** A drawing consists of ordered, two-dimensional pen strokes. */
@@ -1290,7 +1290,14 @@ function fish_body_d(curve0: Polyline, curve1: Polyline, scale_scale: number){
 
 
 
-function fin_a(curve: Polyline, ang0: number, ang1: number, func: (t: number) => number, clip_root=false, curvature0=0, curvature1=0, softness=10): [Polyline, Drawing]{
+/** Copy a polyline's points so later in-place edits cannot reach the spec. */
+function copy_pl(pl: Polyline): Polyline{
+  const out: Polyline = [];
+  for (const p of pl) if (p) out.push([p[0],p[1]]);
+  return out;
+}
+
+function fin_a(curve: Polyline, ang0: number, ang1: number, func: (t: number) => number, clip_root=false, curvature0=0, curvature1=0, softness=10): [Polyline, Drawing, FinGeometry]{
   let angs: number[] = [];
   for (let i = 0; i < curve.length; i++){
     
@@ -1313,6 +1320,7 @@ function fin_a(curve: Polyline, ang0: number, ang1: number, func: (t: number) =>
   let out1: Drawing = [];
   let out2: Polyline = [];
   let out3: Polyline = [];
+  let rays: Drawing = [];
   for (let i = 0; i < curve.length; i++){
     let t = i/(curve.length-1);
     let aa = lerp(ang0,ang1,t);
@@ -1324,6 +1332,7 @@ function fin_a(curve: Polyline, ang0: number, ang1: number, func: (t: number) =>
     let y1 = y0 + Math.sin(a)*w;
     
     let p = resample([[x0,y0],[x1,y1]],3);
+    rays.push(p);
     for (let j = 0; j < p.length; j++){
       let s = j/(p.length-1);
       let ss = Math.sqrt(s);
@@ -1354,11 +1363,14 @@ function fin_a(curve: Polyline, ang0: number, ang1: number, func: (t: number) =>
   }
   let o = out2.concat(out0).concat(out3);
   out1.unshift(o);
-  return [o.concat(curve.slice().reverse()),out1];
+  let outline = o.concat(curve.slice().reverse());
+  let first = rays[0], last = rays[rays.length-1];
+  let margin = rays.length ? [first[first.length-1], ...out0, last[last.length-1]] : out0;
+  return [outline,out1,{ base: copy_pl(curve), rays: rays.map(copy_pl), margin: copy_pl(margin) }];
 }
 
 
-function fin_b(curve: Polyline, ang0: number, ang1: number, func: (t: number) => number, dark=1): [Polyline, Drawing]{
+function fin_b(curve: Polyline, ang0: number, ang1: number, func: (t: number) => number, dark=1): [Polyline, Drawing, FinGeometry]{
   let angs: number[] = [];
   for (let i = 0; i < curve.length; i++){
     
@@ -1460,11 +1472,17 @@ function fin_b(curve: Polyline, ang0: number, ang1: number, func: (t: number) =>
     }
   }
 
-  return [out2.flat().concat(curve.slice().reverse()),out4.concat(out2).concat(out3)];
+  let geometry: FinGeometry = {
+    base: copy_pl(curve),
+    rays: curve.map((b,i)=>[[b[0],b[1]],[out1[i][0],out1[i][1]]] as Polyline),
+    margin: copy_pl(out1),
+    webs: out2.map(copy_pl),
+  };
+  return [out2.flat().concat(curve.slice().reverse()),out4.concat(out2).concat(out3),geometry];
 }
 
 
-function finlet(curve: Polyline, h: number, dir=1): [Polyline, Drawing]{
+function finlet(curve: Polyline, h: number, dir=1): [Polyline, Drawing, FinGeometry]{
   let angs: number[] = [];
   for (let i = 0; i < curve.length; i++){
     if (i == 0){
@@ -1483,6 +1501,7 @@ function finlet(curve: Polyline, h: number, dir=1): [Polyline, Drawing]{
     }
   }
   let out0: Polyline = [];
+  let rays: Drawing = [];
   for (let i = 0; i < curve.length; i++){
     let t = i/(curve.length-1);
     let a = angs[i];
@@ -1497,6 +1516,7 @@ function finlet(curve: Polyline, h: number, dir=1): [Polyline, Drawing]{
     let x1 = x0 + Math.cos(a)*w;
     let y1 = y0 + Math.sin(a)*w;
     out0.push([x1,y1]);
+    if (w) rays.push([[x0,y0],[x1,y1]]);
 
   }
   out0 = resample(out0,2);
@@ -1506,10 +1526,10 @@ function finlet(curve: Polyline, h: number, dir=1): [Polyline, Drawing]{
     out0[i][1] += noise(x*0.1,y*0.1)*2-3;
   }
   out0.push(curve[curve.length-1]);
-  return [out0.concat(curve.slice().reverse()),[out0]];
+  return [out0.concat(curve.slice().reverse()),[out0],{ base: copy_pl(curve), rays, margin: copy_pl(out0) }];
 }
 
-function fin_adipose(curve: Polyline, dx: number, dy: number, r: number): [Polyline, Drawing]{
+function fin_adipose(curve: Polyline, dx: number, dy: number, r: number): [Polyline, Drawing, FinGeometry]{
   let n = 20;
   let [x0,y0] = curve[~~(curve.length/2)];
   let [x,y] = [x0+dx,y0+dy];
@@ -1548,7 +1568,7 @@ function fin_adipose(curve: Polyline, dx: number, dy: number, r: number): [Polyl
   let out1 = clip(trsl_poly(out0,0,4),cc).true;
 
   out1 = clip_multi(out1,(x,y,t)=>(rand()<Math.sin(t*PI)),binclip).true;
-  return [cc,[out0,...out1]];
+  return [cc,[out0,...out1],{ base: copy_pl(curve), rays: [], margin: copy_pl(out0) }];
 
 }
 
@@ -1723,6 +1743,11 @@ function fish_eye_b(ex: number,ey: number,rad: number): [Polyline, Drawing]{
 
 
 function barbel(x: number,y: number,n: number,ang: number,dd=3){
+  return barbel_parts(x,y,n,ang,dd).outline;
+}
+
+/** A barbel's outline plus its centreline (root → tip). Base full width is 3. */
+function barbel_parts(x: number,y: number,n: number,ang: number,dd=3): { outline: Polyline; centerline: Polyline }{
   let curve: Polyline = [[x,y]];
   let sd = rand()*PI*2;
   let ar = 1;
@@ -1772,10 +1797,10 @@ function barbel(x: number,y: number,n: number,ang: number,dd=3){
     ])
   }
   o0.push(curve[curve.length-1]);
-  return o0.concat(o1.slice().reverse());
+  return { outline: o0.concat(o1.slice().reverse()), centerline: copy_pl(curve) };
 }
 
-type HeadShape = { outline: Polyline; eye: { x: number; y: number; r: number } };
+type HeadShape = { outline: Polyline; eye: { x: number; y: number; r: number }; spec: HeadSpec };
 function fish_head(x0: number, y0: number, x1: number, y1: number, x2: number, y2: number, arg: FishParams): [Polyline, Drawing, HeadShape]{
   let n = 20;
   let curve0: Polyline = [];
@@ -1869,6 +1894,8 @@ function fish_head(x0: number, y0: number, x1: number, y1: number, x2: number, y
 
   let teeth0s: Drawing = [];
   let teeth1s: Drawing = [];
+  // How much of either row of teeth the lips and jaw leave to be seen.
+  let seen = 0;
   if (arg.has_teeth){
     let teeth0 = fish_teeth(...jaw_pt0,...curve1[mouth_tip],arg.teeth_length,-1,arg.teeth_space);
     let teeth1 = fish_teeth(...jaw_pt0,...jaw_pt1,    arg.teeth_length,1,arg.teeth_space);
@@ -1880,6 +1907,8 @@ function fish_head(x0: number, y0: number, x1: number, y1: number, x2: number, y
       teeth0s = clip_multi(teeth0s, jc).true;
       teeth1s = clip_multi(teeth1s, jc).true;
     }
+    const ink = (lines: Drawing) => lines.reduce((sum, l) => sum + l.slice(1).reduce((d, p, i) => d + dist(...l[i], ...p), 0), 0);
+    seen = Math.max(ink(teeth0s) / ink(teeth0), ink(teeth1s) / ink(teeth1));
   }
 
   let olines = clip(outline,lip0).false;
@@ -1900,11 +1929,14 @@ function fish_head(x0: number, y0: number, x1: number, y1: number, x2: number, y
   sh2 = clip_multi(sh2,eye0).false;
   
   let bbs = [];
+  const barbel_specs: BarbelSpec[] = [];
 
   let lip1s: Drawing = [lip1];
 
   if (arg.has_moustache){
-    let bb0 = barbel(...jaw_pt0,arg.moustache_length,PI*3/4,1.5);
+    let bp0 = barbel_parts(...jaw_pt0,arg.moustache_length,PI*3/4,1.5);
+    let bb0 = bp0.outline;
+    barbel_specs.push({ kind: 'moustache', centerline: bp0.centerline, width: 3 });
     lip1s = clip(lip1,bb0).false;
     jaw = clip_multi(jaw,bb0).false;
     bbs.push(bb0);
@@ -1912,7 +1944,9 @@ function fish_head(x0: number, y0: number, x1: number, y1: number, x2: number, y
 
   if (arg.has_beard && arg.barbel_type === 1){
     for (let i = 0; i < 4; i++) {
-      bbs.push(barbel(...curve1[15+i], Math.round(arg.beard_length * (0.75+i*0.08)), PI*0.55 + i*0.08));
+      const bp = barbel_parts(...curve1[15+i], Math.round(arg.beard_length * (0.75+i*0.08)), PI*0.55 + i*0.08);
+      barbel_specs.push({ kind: 'snout', centerline: bp.centerline, width: 3 });
+      bbs.push(bp.outline);
     }
   }else if (arg.has_beard){
     let jaw_pt;
@@ -1921,9 +1955,17 @@ function fish_head(x0: number, y0: number, x1: number, y1: number, x2: number, y
     }else{
       jaw_pt = curve1[8];
     }
-    let bb1 = trsl_poly(barbel(...jaw_pt,arg.beard_length,PI*0.6+rand()*0.4-0.2),rand()*1-0.5,rand()*1-0.5);
-    let bb2 = trsl_poly(barbel(...jaw_pt,arg.beard_length,PI*0.6+rand()*0.4-0.2),rand()*1-0.5,rand()*1-0.5);
-    let bb3 = trsl_poly(barbel(...jaw_pt,arg.beard_length,PI*0.6+rand()*0.4-0.2),rand()*1-0.5,rand()*1-0.5);
+    // Same evaluation order as trsl_poly(barbel(..., rand()), rand(), rand()).
+    const chin = () => {
+      const bp = barbel_parts(...jaw_pt,arg.beard_length,PI*0.6+rand()*0.4-0.2);
+      const ox = rand()*1-0.5;
+      const oy = rand()*1-0.5;
+      barbel_specs.push({ kind: 'chin', centerline: trsl_poly(bp.centerline,ox,oy), width: 3 });
+      return trsl_poly(bp.outline,ox,oy);
+    };
+    let bb1 = chin();
+    let bb2 = chin();
+    let bb3 = chin();
   
     let bb3c = clip_multi([bb3],bb2).false;
     bb3c = clip_multi(bb3c,bb1).false;
@@ -1939,13 +1981,32 @@ function fish_head(x0: number, y0: number, x1: number, y1: number, x2: number, y
   let outlinel: Polyline = [[mask_left,mask_top],[curve0[curve0.length-1][0],mask_top],curve0[curve0.length-1],...curve2,curve1[0],[curve1[0][0],mask_bottom],[mask_left,mask_bottom]];
 
   
+  const spec: HeadSpec = {
+    top: copy_pl(curve0),
+    bottom: copy_pl(curve1).reverse(),
+    gill: copy_pl([curve0[curve0.length-1], ...curve2, curve1[0]]),
+    corners: [[x0,y0],[x1,y1],[x2,y2]],
+    mouthTip: [curve1[mouth_tip][0], curve1[mouth_tip][1]],
+    jawHinge: [jaw_pt0[0], jaw_pt0[1]],
+    jawTip: [jaw_pt1[0], jaw_pt1[1]],
+    upperLip: copy_pl(lip0),
+    lowerLip: copy_pl(lip1),
+    teeth: {
+      upper: seen > 0.1 ? [[jaw_pt0[0], jaw_pt0[1]], [curve1[mouth_tip][0], curve1[mouth_tip][1]]] : null,
+      lower: seen > 0.1 ? [[jaw_pt0[0], jaw_pt0[1]], [jaw_pt1[0], jaw_pt1[1]]] : null,
+      length: arg.teeth_length, spacing: arg.teeth_space,
+    },
+    eye: { x: ex, y: ey, r: arg.eye_size, type: arg.eye_type ? 1 : 0 },
+    barbels: barbel_specs,
+  };
+
   return [outlinel,[
     ...olines,...inlines,
     ...lip0s,...lip1s,
     ...ef,...sh,...sh2,
     ...bbs,
     ...teeth0s,...teeth1s,
-    ...jaw], { outline, eye: { x: ex, y: ey, r: arg.eye_size } }];
+    ...jaw], { outline, eye: { x: ex, y: ey, r: arg.eye_size }, spec }];
 }
 
 function deviate(n: number){
@@ -2022,14 +2083,24 @@ function fish_parts(arg: FishParams, extensions: FishTraitExtensions = {}){
     f0_cv = arg.dorsal_length/8;
     f0_func = t=>(  arg.dorsal_length* ((Math.pow(t-1,2))*0.5 + (1-t)*0.5)  );
   }
-  let f0_curve: Polyline, c0: Polyline, f0: Drawing;
+  let f0_curve: Polyline, c0: Polyline, f0: Drawing, g0: FinGeometry;
   if (arg.dorsal_texture_type == 0){
     f0_curve = resample(curve0.slice(arg.dorsal_start,arg.dorsal_end),5);
-    ;[c0,f0] = fin_a(f0_curve,f0_a0,f0_a1,f0_func,false,f0_cv,0);
+    ;[c0,f0,g0] = fin_a(f0_curve,f0_a0,f0_a1,f0_func,false,f0_cv,0);
   }else{
     f0_curve = resample(curve0.slice(arg.dorsal_start,arg.dorsal_end),15);
-    ;[c0,f0] = fin_b(f0_curve,f0_a0,f0_a1,f0_func);
+    ;[c0,f0,g0] = fin_b(f0_curve,f0_a0,f0_a1,f0_func);
   }
+  const fin_specs: FinSpec[] = [];
+  const add_fin = (kind: FinSpec['kind'], attach: FinSpec['attach'], texture: FinSpec['texture'], outline: Polyline, g: FinGeometry, side?: 'both') => {
+    const fin: FinSpec = { kind, attach, texture, base: g.base, rays: g.rays, margin: g.margin, outline: copy_pl(outline) };
+    if (g.webs) fin.webs = g.webs;
+    if (g.upper) fin.upper = g.upper;
+    if (side) fin.side = side;
+    fin_specs.push(fin);
+  };
+  const tex = (type: number): FinSpec['texture'] => type == 0 ? 'soft' : 'spiny';
+  if (arg.has_dorsal && arg.finlet_type !== 5) add_fin('dorsal', 'dorsal', tex(arg.dorsal_texture_type), c0, g0);
   f0 = clip_multi(f0,trsl_poly(outline,0,0.001)).false;
   
   let f1_curve: Polyline = [];
@@ -2056,14 +2127,15 @@ function fish_parts(arg: FishParams, extensions: FishTraitExtensions = {}){
     f1_func = t=>(  arg.wing_length*(1-t*0.95)  ); 
   }
   
-  let c1: Polyline, f1: Drawing;
+  let c1: Polyline, f1: Drawing, g1: FinGeometry;
   if (arg.wing_texture_type == 0){
     f1_curve = resample(f1_curve,1.5);
-    ;[c1,f1] = fin_a(f1_curve,f1_a0,f1_a1,f1_func,true,f1_cv,0,f1_soft);
+    ;[c1,f1,g1] = fin_a(f1_curve,f1_a0,f1_a1,f1_func,true,f1_cv,0,f1_soft);
   }else{
     f1_curve = resample(f1_curve,4);
-    ;[c1,f1] = fin_b(f1_curve,f1_a0,f1_a1,f1_func,0.3);
+    ;[c1,f1,g1] = fin_b(f1_curve,f1_a0,f1_a1,f1_func,0.3);
   }
+  if (arg.has_pectoral) add_fin('pectoral', 'flank', tex(arg.wing_texture_type), c1, g1, 'both');
   if (!arg.has_pectoral) { c1 = []; f1 = []; }
   bd = clip_multi(bd,c1).false;
 
@@ -2080,14 +2152,15 @@ function fish_parts(arg: FishParams, extensions: FishTraitExtensions = {}){
     f2_a1 = -0.3 + deviate(0.05);;
     f2_func = t=>( (t*0.5+0.5)*arg.pelvic_length  );
   }
-  let c2: Polyline, f2: Drawing;
+  let c2: Polyline, f2: Drawing, g2: FinGeometry;
   if (arg.pelvic_texture_type == 0){
     f2_curve = resample(curve1.slice(arg.pelvic_start,arg.pelvic_end).reverse(),arg.pelvic_type?2:5);
-    ;[c2,f2] = fin_a(f2_curve,f2_a0,f2_a1,f2_func);
+    ;[c2,f2,g2] = fin_a(f2_curve,f2_a0,f2_a1,f2_func);
   }else{
     f2_curve = resample(curve1.slice(arg.pelvic_start,arg.pelvic_end).reverse(),arg.pelvic_type?2:15);
-    ;[c2,f2] = fin_b(f2_curve,f2_a0,f2_a1,f2_func);
+    ;[c2,f2,g2] = fin_b(f2_curve,f2_a0,f2_a1,f2_func);
   }
+  if (arg.has_pelvic) add_fin('pelvic', 'ventral', tex(arg.pelvic_texture_type), c2, g2, 'both');
   f2 = clip_multi(f2,c1).false;
 
   let f3_curve;
@@ -2102,14 +2175,15 @@ function fish_parts(arg: FishParams, extensions: FishTraitExtensions = {}){
     f3_a1 = -0.4 + deviate(0.05);;
     f3_func = t=>(  arg.anal_length* (t*t*0.8+0.2)  );
   }
-  let c3: Polyline, f3: Drawing;
+  let c3: Polyline, f3: Drawing, g3: FinGeometry;
   if (arg.anal_texture_type == 0){
     f3_curve = resample(curve1.slice(arg.anal_start,arg.anal_end).reverse(),5);
-    ;[c3,f3] = fin_a(f3_curve,f3_a0,f3_a1,f3_func);
+    ;[c3,f3,g3] = fin_a(f3_curve,f3_a0,f3_a1,f3_func);
   }else{
     f3_curve = resample(curve1.slice(arg.anal_start,arg.anal_end).reverse(),15);
-    ;[c3,f3] = fin_b(f3_curve,f3_a0,f3_a1,f3_func);
+    ;[c3,f3,g3] = fin_b(f3_curve,f3_a0,f3_a1,f3_func);
   }
+  if (arg.has_anal && arg.finlet_type !== 5) add_fin('anal', 'ventral', tex(arg.anal_texture_type), c3, g3);
   f3 = clip_multi(f3,c1).false;
 
   let f4_curve: Polyline, c4: Polyline = [], f4: Drawing = [];
@@ -2118,36 +2192,39 @@ function fish_parts(arg: FishParams, extensions: FishTraitExtensions = {}){
   f4_n = Math.max(Math.min(f4_n,20),8);
   let f4_d = f4_r/f4_n;
   // console.log(f4_n,f4_d);
+  let g4: FinGeometry | undefined;
   if (tail.render){
     const rendered = tail.render(context);
     c4 = rendered.outline;
     f4 = rendered.strokes;
+    g4 = rendered.fin;
   }else if (arg.tail_type == 0){
     f4_curve = [curve0[curve0.length-1], curve1[curve1.length-1]];
     f4_curve = resample(f4_curve,f4_d);
-    ;[c4,f4] = fin_a(f4_curve,-0.6,0.6,t=>(  (75-(10+noise(t*3)*10)*Math.sin(3*t*PI-PI))/75*arg.tail_length  ),true);
+    ;[c4,f4,g4] = fin_a(f4_curve,-0.6,0.6,t=>(  (75-(10+noise(t*3)*10)*Math.sin(3*t*PI-PI))/75*arg.tail_length  ),true);
   }else if (arg.tail_type == 1){
     f4_curve = [curve0[curve0.length-2], curve1[curve1.length-2]];
     f4_curve = resample(f4_curve,f4_d);
-    ;[c4,f4] = fin_a(f4_curve,-0.6,0.6,t=>( arg.tail_length*(Math.sin(t*PI)*0.5+0.5)  ),true);
+    ;[c4,f4,g4] = fin_a(f4_curve,-0.6,0.6,t=>( arg.tail_length*(Math.sin(t*PI)*0.5+0.5)  ),true);
   }else if (arg.tail_type == 2){
     f4_curve = [curve0[curve0.length-1], curve1[curve1.length-1]];
     f4_curve = resample(f4_curve,f4_d*0.7);
     let cv = arg.tail_length/8;
-    ;[c4,f4] = fin_a(f4_curve,-0.6,0.6,t=>(  (Math.abs(Math.cos(PI*t))*0.8+0.2)*arg.tail_length  ),true,cv,-cv);
+    ;[c4,f4,g4] = fin_a(f4_curve,-0.6,0.6,t=>(  (Math.abs(Math.cos(PI*t))*0.8+0.2)*arg.tail_length  ),true,cv,-cv);
   }else if (arg.tail_type == 3){
     f4_curve = [curve0[curve0.length-2], curve1[curve1.length-2]];
     f4_curve = resample(f4_curve,f4_d);
-    ;[c4,f4] = fin_a(f4_curve,-0.6,0.6,t=>(  (1-Math.sin(t*PI)*0.3)*arg.tail_length  ),true);
+    ;[c4,f4,g4] = fin_a(f4_curve,-0.6,0.6,t=>(  (1-Math.sin(t*PI)*0.3)*arg.tail_length  ),true);
   }else if (arg.tail_type == 4){
     f4_curve = [curve0[curve0.length-2], curve1[curve1.length-2]];
     f4_curve = resample(f4_curve,f4_d);
-    ;[c4,f4] = fin_a(f4_curve,-0.6,0.6,t=>(  (1-Math.sin(t*PI)*0.6)*(1-t*0.45)*arg.tail_length  ),true);
+    ;[c4,f4,g4] = fin_a(f4_curve,-0.6,0.6,t=>(  (1-Math.sin(t*PI)*0.6)*(1-t*0.45)*arg.tail_length  ),true);
   }else if (arg.tail_type == 5){
     f4_curve = [curve0[curve0.length-2], curve1[curve1.length-2]];
     f4_curve = resample(f4_curve,f4_d);
-    ;[c4,f4] = fin_a(f4_curve,-0.6,0.6,t=>(  (1-Math.sin(t*PI)**0.4*0.55)*arg.tail_length  ),true);
+    ;[c4,f4,g4] = fin_a(f4_curve,-0.6,0.6,t=>(  (1-Math.sin(t*PI)**0.4*0.55)*arg.tail_length  ),true);
   }
+  if (arg.finlet_type !== 5 && g4) add_fin('tail', 'caudal', tail.render ? 'trait' : 'soft', c4, g4);
   // f4 = clip_multi(f4,trsl_poly(outline,-1,0)).false;
   bd = clip_multi(bd,trsl_poly(c4,1,0)).false;
 
@@ -2155,35 +2232,58 @@ function fish_parts(arg: FishParams, extensions: FishTraitExtensions = {}){
 
   let f5_curve: Polyline, c5: Polyline = [], f5: Drawing = [];
   if (arg.finlet_type == 5){
-    ;({ outline: c5, strokes: f5 } = ribbonFin(context));
+    const ribbon = ribbonFin(context);
+    ;({ outline: c5, strokes: f5 } = ribbon);
+    add_fin('ribbon', 'caudal', 'trait', c5, ribbon.fin);
     f0 = []; f3 = []; f4 = [];
   }else if (arg.finlet_type == 4){
     const secondStart = Math.min(22, arg.dorsal_end + 1);
     if (arg.has_dorsal) {
       const second = resample(curve0.slice(secondStart, secondStart + 4), 4);
-      if (second.length > 2) f5.push(...fin_a(second, 0.25, 0.2, t => (1 - t * 0.8) * arg.dorsal_length * 0.6)[1]);
+      if (second.length > 2) {
+        const [cs, fs, gs] = fin_a(second, 0.25, 0.2, t => (1 - t * 0.8) * arg.dorsal_length * 0.6);
+        f5.push(...fs);
+        add_fin('dorsal2', 'dorsal', 'soft', cs, gs);
+      }
       const upper = resample(curve0.slice(secondStart + 4, -1), 3);
-      if (upper.length > 2) f5.push(...finlet(upper, 9)[1]);
+      if (upper.length > 2) {
+        const [cu, fu, gu] = finlet(upper, 9);
+        f5.push(...fu);
+        add_fin('finlet', 'dorsal', 'finlet', cu, gu);
+      }
     }
     const lower = resample(curve1.slice(Math.max(24, arg.anal_end), -1).reverse(), 3);
-    if (arg.has_anal && lower.length > 2) f5.push(...finlet(lower, 9, -1)[1]);
+    if (arg.has_anal && lower.length > 2) {
+      const [cl, fl, gl] = finlet(lower, 9, -1);
+      f5.push(...fl);
+      add_fin('finlet', 'ventral', 'finlet', cl, gl);
+    }
   }else if (arg.finlet_type == 0){
     //pass
   }else if (arg.finlet_type == 1){
+    let g5: FinGeometry;
+    let attach5: FinSpec['attach'] = 'dorsal';
     f5_curve = resample(curve0.slice(arg.dorsal_end,-2),5);
-    ;[c5,f5] = finlet(f5_curve,5);
+    ;[c5,f5,g5] = finlet(f5_curve,5);
     f5_curve = resample(curve1.slice(arg.anal_end,-2).reverse(),5);
     if (f5_curve.length>1){
-      ;[c5,f5] = finlet(f5_curve,5);
+      // The ventral train replaces the dorsal one in the drawing; the spec follows the drawing.
+      ;[c5,f5,g5] = finlet(f5_curve,5);
+      attach5 = 'ventral';
     }
+    add_fin('finlet', attach5, 'finlet', c5, g5);
   }else if (arg.finlet_type == 2){
+    let g5: FinGeometry;
     f5_curve = resample(curve0.slice(27,30),5);
-    ;[c5,f5] = fin_adipose(f5_curve,20,-5,6);
+    ;[c5,f5,g5] = fin_adipose(f5_curve,20,-5,6);
+    add_fin('adipose', 'dorsal', 'adipose', c5, g5);
     outline = poly_union(outline,trsl_poly(c5,0,-1));
   }else{
     f5_curve = resample(curve0.slice(arg.dorsal_end+2,-3),5);
     if (f5_curve.length>2){
-      ;[c5,f5] = fin_a(f5_curve,0.2,0.3, t=>(  (0.3+noise(t*3)*0.7)*arg.dorsal_length*0.6 *Math.sin(t*PI)**0.5  ));
+      let g5: FinGeometry;
+      ;[c5,f5,g5] = fin_a(f5_curve,0.2,0.3, t=>(  (0.3+noise(t*3)*0.7)*arg.dorsal_length*0.6 *Math.sin(t*PI)**0.5  ));
+      add_fin('dorsal2', 'dorsal', 'soft', c5, g5);
     }
     
   }
@@ -2225,9 +2325,13 @@ function fish_parts(arg: FishParams, extensions: FishTraitExtensions = {}){
 
   let details: Drawing = [];
   if (marking.render && arg.pattern_type !== 8) details.push(...marking.render(context));
-  details.push(...lateralLine(context));
+  const lateral = lateralLineParts(context);
+  details.push(...lateral.strokes);
+  let ocellus: FishSpec['ocellus'];
   if (arg.has_ocellus || arg.pattern_type === 8) {
     const mask = ocellusMask(context);
+    const spot = ocellusSpot(context);
+    ocellus = { center: [spot.center[0], spot.center[1]], radius: spot.radius, aspect: spot.aspect };
     bd = clip_multi(bd, mask).false;
     sh = clip_multi(sh, mask).false;
     sh2 = clip_multi(sh2, mask).false;
@@ -2258,11 +2362,18 @@ function fish_parts(arg: FishParams, extensions: FishTraitExtensions = {}){
       accessory: c5,
     },
   };
-  return { strokes, tags, anatomy };
+  const spec: FishSpec = {
+    body: { top: copy_pl(curve0), bottom: copy_pl(curve1) },
+    head: head_shape.spec,
+    fins: fin_specs,
+    toFrame: { scale: 1, dx: 0, dy: 0 },
+  };
+  if (ocellus) spec.ocellus = ocellus;
+  if (lateral.centerline) spec.lateralLine = lateral.centerline;
+  return { strokes, tags, anatomy, spec };
 }
 
-/** The fit-to-frame transform reframe applies, so other layers can share it. */
-function frame_transform(polylines: Drawing, pad=20, text: string | null = null){
+function frame_params(polylines: Drawing, pad=20, text: string | null = null){
   let W = (500-pad*2);
   let H = (300-pad*2) - (text?10:0);
   let bbox = get_bbox(polylines.flat());
@@ -2271,6 +2382,12 @@ function frame_transform(polylines: Drawing, pad=20, text: string | null = null)
   let s = Math.min(sw,sh);
   let px = (W-bbox.w*s)/2;
   let py = (H-bbox.h*s)/2;
+  return { bbox, s, px, py, pad };
+}
+
+/** The fit-to-frame transform reframe applies, so other layers can share it. */
+function frame_transform(polylines: Drawing, pad=20, text: string | null = null){
+  const { bbox, s, px, py } = frame_params(polylines, pad, text);
   return ([x,y]: Point): Point => [(x - bbox.x) * s + px+pad, (y - bbox.y) * s + py+pad];
 }
 
@@ -2681,6 +2798,65 @@ export interface FishAnatomy {
   fins: Record<'dorsal' | 'pectoral' | 'pelvic' | 'anal' | 'tail' | 'accessory', Polyline>;
 }
 
+/** One fin as the 3D model needs it, in construction space (see docs/3d-plan.md §3). */
+export interface FinSpec {
+  kind: 'dorsal' | 'dorsal2' | 'pectoral' | 'pelvic' | 'anal' | 'tail' | 'adipose' | 'finlet' | 'ribbon';
+  /** Where the base sits on the body. */
+  attach: 'dorsal' | 'ventral' | 'flank' | 'caudal';
+  /** fin_a | fin_b | finlet | fin_adipose | trait tail/ribbon. */
+  texture: 'soft' | 'spiny' | 'finlet' | 'adipose' | 'trait';
+  /** The resampled base curve on the body. */
+  base: Polyline;
+  /** Full ray polylines base → tip, before any random trimming. */
+  rays: Polyline[];
+  /** Outer edge (tip outline). */
+  margin: Polyline;
+  /** Closed outline the 2D engine uses for clipping/colour. */
+  outline: Polyline;
+  /** fin_b: the scalloped membrane curves between ray tips. */
+  webs?: Polyline[];
+  /** Ribbon: how many base (and margin) points belong to the upper side. */
+  upper?: number;
+  /** Paired fins are mirrored to −Z. */
+  side?: 'both';
+}
+export interface BarbelSpec {
+  kind: 'moustache' | 'chin' | 'snout';
+  /** Root → tip. */
+  centerline: Polyline;
+  /** Full width at the root; tapers linearly to 0 at the tip. */
+  width: number;
+}
+export interface HeadSpec {
+  /** fish_head curve0: snout tip → top of the gill line. */
+  top: Polyline;
+  /** fish_head curve1, reversed: snout tip → bottom of the gill line. */
+  bottom: Polyline;
+  /** fish_head curve2 with its end points: top → bottom of the gill line. */
+  gill: Polyline;
+  /** (x0,y0) snout, (x1,y1) gill top, (x2,y2) gill bottom. */
+  corners: [Point, Point, Point];
+  mouthTip: Point; jawHinge: Point; jawTip: Point;
+  upperLip: Polyline; lowerLip: Polyline;
+  /** Null where the drawing hides the teeth (a closed, narrow mouth). */
+  teeth: { upper: [Point, Point] | null; lower: [Point, Point] | null; length: number; spacing: number };
+  /** After fish_head's eye-size adjustment. */
+  eye: { x: number; y: number; r: number; type: 0 | 1 };
+  barbels: BarbelSpec[];
+}
+/** Everything the 3D model reads from the 2D construction, recorded while it
+ * draws, with no extra randomness. Construction space: x head → tail, y down. */
+export interface FishSpec {
+  /** Trunk edges, 32 points each, front → tail. */
+  body: { top: Polyline; bottom: Polyline };
+  head: HeadSpec;
+  fins: FinSpec[];
+  ocellus?: { center: Point; radius: number; aspect: number };
+  lateralLine?: Polyline;
+  /** construction → framed 2D (anatomy/colour space): p' = p·scale + (dx, dy). */
+  toFrame: { scale: number; dx: number; dy: number };
+}
+
 /** Each stroke's role: scale texture, ink (outlines, fins, face, markings) or the caption. */
 export type StrokeTag = 'texture' | 'ink' | 'caption';
 
@@ -2697,18 +2873,20 @@ function frame_anatomy(a: FishAnatomy, to_frame: (p: Point) => Point): FishAnato
 }
 
 export function generate(seed: string, overrides: Partial<FishParams> = {}, extensions: FishTraitExtensions = {}): {
-  seed: string; params: FishParams; polylines: Drawing; tags: StrokeTag[]; anatomy: FishAnatomy;
+  seed: string; params: FishParams; polylines: Drawing; tags: StrokeTag[]; anatomy: FishAnatomy; spec: FishSpec;
 } {
   const params = { ...parameters_for_seed(seed), ...overrides };
   // Head construction can adjust the eye size; keep the requested parameters intact.
   const parts = fish_parts({ ...params }, extensions);
   const to_frame = frame_transform(parts.strokes, 20, seed + '.');
+  const fp = frame_params(parts.strokes, 20, seed + '.');
+  const spec: FishSpec = { ...parts.spec, toFrame: { scale: fp.s, dx: fp.px + fp.pad - fp.bbox.x * fp.s, dy: fp.py + fp.pad - fp.bbox.y * fp.s } };
   const anatomy = frame_anatomy(parts.anatomy, to_frame);
   const tags = [...parts.tags] as StrokeTag[];
   const polylines = reframe(parts.strokes, 20, seed + '.');
   while (tags.length < polylines.length) tags.push('caption');
   cleanup(polylines, tags);
-  return { seed, params, polylines, tags, anatomy };
+  return { seed, params, polylines, tags, anatomy, spec };
 }
 
 function main(seed?: string): Drawing {

@@ -40,7 +40,11 @@ export interface ShapeContext {
  * Fixed sampling preserves the original engine's fin-anchor indices. */
 export type ShapeTrait = Trait<ShapeContext, [Polyline, Polyline]>;
 export type SurfaceTrait = LegacyTrait<TraitContext, Drawing>;
-export type TailTrait = LegacyTrait<TraitContext, { outline: Polyline; strokes: Drawing }>;
+/** Untrimmed fin geometry for the 3D model, recorded alongside the strokes
+ * without consuming randomness: the base on the body, full rays base → tip,
+ * and the outer margin. */
+export interface FinGeometry { base: Polyline; rays: Drawing; margin: Polyline; webs?: Drawing; upper?: number }
+export type TailTrait = LegacyTrait<TraitContext, { outline: Polyline; strokes: Drawing; fin?: FinGeometry }>;
 
 /** Extensions are scoped to a call; no global registration or random state. */
 export interface FishTraitExtensions {
