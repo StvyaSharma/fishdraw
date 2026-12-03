@@ -77,6 +77,17 @@ Check the combinations against [the research](fish-morphology.md). In particular
 - Barbels under a sturgeon's snout attach ahead of its subterminal mouth; chin barbels use separate anchors.
 - Side-view depth does not model cross-sectional compression. These are artistic inspirations, not validated species depictions.
 
+## The 3D model
+
+The 3D layer lives in `model/` and is specified in [the 3D plan](3d-plan.md). Read its §0 rules and §16 decision log before changing it. In short:
+
+- The 2D engine records a `FishSpec` while it draws, and `model/build.ts` lofts it into a `FishModel`. The stages are body → head → fins → surface → paint, each a `(ctx: BuildContext) => void` in its own file. A new trait gets its 3D form from the spec automatically (outline, fin rays, barbel centrelines). Only surface relief (`model/surface/`) and pigment (`model/paint/`) need a per-trait branch.
+- **Form genes** (`model/genes.ts`) describe what a side view can't show. To add one, append it to its group (one sample from the `3d:form` stream, in declaration order, so append rather than insert), read it in the stage that uses it, and give it a sensible `derivedForm` default if FishParams imply one. The editor's Form panel and `--form` / `--list-form` in the CLI pick it up from the spec.
+- **Inspirations' form.** Add a `form` overlay to the preset with every value inside its gene's range, and record the reasoning and sources in [the 3D morphology notes](3d-morphology.md). `tests/model/presets3d.test.ts` checks the ranges and that each preset builds.
+- **Randomness**: use `ctx.random('<module>:<channel>')` / `ctx.noise(...)`, never the 2D engine's globals, so the drawings stay byte-identical.
+- **Exports** (`model/export/`) only read `FishModel`: `exportGLB` (async, works in browsers), `exportGLBSync` (Bun), `exportSTL`, `exportOBJ`. A new material property should map to a glTF core field or a ratified `KHR_materials_*` extension, declared in `extensionsUsed` only when a material uses it. A new texture slot should be embedded as PNG and covered by `tests/model/export.test.ts`. UV convention: model texture row 0 is v = 0, which is also glTF's (top-left image origin), so GLB writes UVs and pixels unchanged. OBJ writes `vt` as `1 − v`. To check a GLB by hand, run it through the Khronos glTF validator; the exporter is expected to report 0 errors and 0 warnings.
+- A new CLI model format goes in `modelFormats` (`formats.ts`) and in `execute` (`cli.ts`). `run()` stays text-only, so binary formats come back from `execute()`.
+
 ## Verification
 
 Run `bun run check`. Catalog tests iterate all built-ins, so a newly registered renderer gets finite-coordinate, canvas-bound, and repeatability checks. Inspiration tests exercise small/shallow and large/deep bodies. Extension tests verify call isolation and collision handling. Browser tests verify desktop/mobile controls, preset resets, and preview/export equality. Preserve the original regression fixtures when adding opt-in traits.
