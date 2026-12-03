@@ -5,3 +5,11 @@ body { margin: 0; }
 #root > .painting canvas { width: 520px; max-width: 100%; height: auto; }
 /* Holds the sheet's space while the first drawing is computed. */
 #root > .placeholder { width: 520px; max-width: 100%; aspect-ratio: 520 / 320; }
+/* The 3D specimen fills the window; the panels float over its right edge. */
+#root > .model { place-self: stretch; width: 100%; height: 100dvh; line-height: 0; background: #e2ddd4; overflow: hidden; }
+#root > .model canvas { display: block; width: 100%; height: 100%; touch-action: none; outline: none; }
+/* DialKit sizes the open panel to its content (inline height, max-height: none),
+ * which on short screens runs past the bottom of the window where its last
+ * controls cannot be reached or scrolled to. Keep it inside the window; the
+ * panel scrolls internally. */
+.dialkit-panel-inner { max-height: calc(100dvh - 32px) !important; }
