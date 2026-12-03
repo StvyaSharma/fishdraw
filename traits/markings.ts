@@ -179,6 +179,12 @@ export const bodyMarkings: readonly SurfaceTrait[] = [
   { id: 10, key: 'countershading', label: 'Dark back / pale belly', render: countershading },
 ];
 
+/** The ocellus centre, radius and aspect (noise only, no RNG). */
+export function ocellusSpot(c: TraitContext) {
+  const { center, radius, aspect } = eyeSpot(c);
+  return { center, radius, aspect };
+}
+
 /** Derive the halo from the same seed field as the spot, without consuming RNG. */
 export function ocellusMask(c: TraitContext) {
   const spot = eyeSpot(c);
@@ -186,17 +192,23 @@ export function ocellusMask(c: TraitContext) {
 }
 
 export function lateralLine(c: TraitContext): Drawing {
+  return lateralLineParts(c).strokes;
+}
+
+/** The lateral line strokes plus its un-inked centreline (for the 3D model). */
+export function lateralLineParts(c: TraitContext): { strokes: Drawing; centerline: Polyline | null } {
   const { body, params: p, random, noise } = c;
-  if (!p.lateral_line_type) return [];
+  if (!p.lateral_line_type) return { strokes: [], centerline: null };
   const end = p.lateral_line_type === 2 ? 0.7 + random() * 0.12 : 0.94 + random() * 0.04;
   const point = (t: number) => body.point(0.18 + t * (end - 0.18),
     (p.lateral_line_type === 2 ? -0.25 - Math.sin(t * Math.PI) * 0.48 : -0.08 - Math.sin(t * Math.PI) * 0.16)
       + (noise(t * 4, 2.1, 24) - 0.5) * 0.14);
-  const strokes = [ink(c, path(65, point), 0.55)];
+  const centerline = path(65, point);
+  const strokes = [ink(c, centerline, 0.55)];
   for (let t = 0.03; t < 0.99; t += 0.025 + random() * 0.02) {
     const [x, y] = point(t);
     const size = 0.65 + random() * 0.95;
     strokes.push([[x - size * 0.2, y - size], [x + size * 0.4, y + size]]);
   }
-  return strokes;
+  return { strokes, centerline: centerline.map(([x, y]) => [x, y] as Point) };
 }

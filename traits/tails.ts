@@ -1,5 +1,5 @@
 import type { Point, Polyline, Drawing } from '../fishdraw.ts';
-import { path, type TailTrait, type TraitContext } from './types.ts';
+import { path, type FinGeometry, type TailTrait, type TraitContext } from './types.ts';
 import { ink } from './organic.ts';
 
 function tail(c: TraitContext, kind: 'truncate' | 'pointed' | 'heterocercal') {
@@ -33,6 +33,9 @@ function tail(c: TraitContext, kind: 'truncate' | 'pointed' | 'heterocercal') {
   }
   const outline = [...side(top, edge[0], -length * 0.06), ...ink(c, edge, 1.2), ...side(edge.at(-1)!, bottom, length * 0.04)];
   const strokes: Drawing = [outline];
+  // Full rays for the 3D model: the same curves, untrimmed. No randomness.
+  const fullRays: Drawing = [];
+  const roots: Polyline = [top];
   for (let i = 1; i < rays; i++) {
     const t = i / rays;
     const root: Point = [x, top[1] + (bottom[1] - top[1]) * t];
@@ -42,6 +45,8 @@ function tail(c: TraitContext, kind: 'truncate' | 'pointed' | 'heterocercal') {
     const end = 0.55 + random() * 0.42;
     const ray = (s: number): Point => [root[0] + (tip[0] - root[0]) * s,
       root[1] + (tip[1] - root[1]) * s + Math.sin(s * Math.PI) * curvature];
+    roots.push(root);
+    fullRays.push(path(22, ray));
     strokes.push(ink(c, path(22, u => ray(start + u * (end - start))), 0.9));
     if (random() < 0.4) {
       strokes.push(ink(c, path(9, u => {
@@ -50,7 +55,9 @@ function tail(c: TraitContext, kind: 'truncate' | 'pointed' | 'heterocercal') {
       }), 0.5));
     }
   }
-  return { outline: [...outline, top], strokes };
+  roots.push(bottom);
+  const fin: FinGeometry = { base: roots, rays: fullRays, margin: edge };
+  return { outline: [...outline, top], strokes, fin };
 }
 
 export const tailShapes: readonly TailTrait[] = [

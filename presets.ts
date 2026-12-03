@@ -10,6 +10,8 @@ export interface FishPreset {
   params: Partial<FishParams>;
   /** Colour genes the inspiration fixes; the rest still come from the seed. */
   colour?: Genes;
+  /** Researched form genes for the 3D model (model/genes.ts keys, e.g. `section.compression`). */
+  form?: Genes;
 }
 
 /** Artistic inspirations: proportions and visible ray/plate counts are simplified.
@@ -19,6 +21,15 @@ export const fishPresets: readonly FishPreset[] = [
     id: 'tuna', label: 'Bluefin tuna',
     description: 'A tapered torpedo, crescent tail, two dorsals and paired finlet trains.',
     source: 'https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bluefin-tuna/',
+    // Rounded-oval fusiform section, widest near the first dorsal; strong lateral
+    // caudal keels; fins fold into grooves; thunniform (docs/3d-morphology.md).
+    form: { 'section.compression': 0.78, 'section.widthPeak': 0.4, 'section.shoulder': 0.47, 'section.dorsalRidge': 0.05,
+      'section.ventralKeel': 0.05, 'section.bellyFlat': 0.05, 'section.peduncleKeel': 0.9, 'head.width': 0.95,
+      'head.snoutWidth': 0.6, 'head.snoutFlatten': 0.05, 'head.operculum': 0.2, 'eye.bulge': 0.1, 'eye.elevation': 0,
+      'pupil.size': 0.5, 'pupil.stretch': 0.05, 'pupil.point': 0.1, 'pupil.lid': 0, 'pupil.iris': 0.95,
+      'fins.pectoralSplay': 20, 'fins.pelvicSplay': 15, 'fins.fold': 0.1, 'fins.curl': 0.05,
+      'fins.thickness': 1.3, 'skin.relief': 0.15, 'skin.wetness': 0.15, 'skin.asymmetry': 0.1,
+      'motion.mode': 3, 'motion.speed': 1.4, 'motion.amplitude': 0.8 },
     colour: { 'palette.family': 4, 'countershade.boundary': 0, 'countershade.strength': 0.9, 'sheen.on': 1, 'sheen.centre': 0.25, 'pigment.pattern': 0, 'fins.margin': 2, 'eyeBar.on': 0 },
     params: { body_curve_type: 2, body_length: 390, body_height: 105, scale_type: 4, pattern_type: 10,
       dorsal_type: 1, dorsal_length: 65, dorsal_start: 10, dorsal_end: 18, finlet_type: 4,
@@ -29,6 +40,15 @@ export const fishPresets: readonly FishPreset[] = [
     id: 'butterflyfish', label: 'Foureye butterflyfish',
     description: 'A deep oval with comb-edged scales, chevrons, an ocellus and an arched lateral line.',
     source: 'https://biogeodb.stri.si.edu/caribbean/en/thefishes/species/3842',
+    // Extremely compressed disc with sharp dorsal and ventral edges; short pointed
+    // snout; pectoral-powered (labriform) cruising.
+    form: { 'section.compression': 0.28, 'section.widthPeak': 0.3, 'section.shoulder': 0.45, 'section.dorsalRidge': 0.55,
+      'section.ventralKeel': 0.45, 'section.bellyFlat': 0, 'section.peduncleKeel': 0, 'head.width': 0.9,
+      'head.snoutWidth': 0.35, 'head.snoutFlatten': 0, 'head.operculum': 0.4, 'eye.bulge': 0.35, 'eye.elevation': 0,
+      'pupil.size': 0.52, 'pupil.stretch': 0.1, 'pupil.point': 0.35, 'pupil.lid': 0, 'pupil.iris': 0.95,
+      'fins.pectoralSplay': 35, 'fins.pelvicSplay': 25, 'fins.fold': 0.35, 'fins.curl': 0.1,
+      'fins.thickness': 0.8, 'skin.relief': 0.5, 'skin.wetness': 0.5, 'skin.asymmetry': 0.05,
+      'motion.mode': 4, 'motion.speed': 1, 'motion.amplitude': 0.6 },
     colour: { 'palette.family': 2, 'eyeBar.on': 1, 'pigment.pattern': 0, 'fins.margin': 1, 'countershade.strength': 0.4 },
     params: { body_curve_type: 3, body_length: 240, body_height: 145, scale_type: 6, scale_scale: 0.9,
       pattern_type: 6, pattern_scale: 1.4, has_ocellus: 1, lateral_line_type: 2,
@@ -39,6 +59,15 @@ export const fishPresets: readonly FishPreset[] = [
     id: 'moray', label: 'Reticulated moray',
     description: 'A long, smooth body with a pigment network and continuous median fins; no paired fins.',
     source: 'https://fishesofaustralia.net.au/Home/family/44',
+    // Near-round trunk (compressed toward the tail), no gill cover flap, eyes high
+    // over the jaw, thick mucous skin; anguilliform.
+    form: { 'section.compression': 0.8, 'section.widthPeak': 0.22, 'section.shoulder': 0.5, 'section.dorsalRidge': 0.2,
+      'section.ventralKeel': 0.15, 'section.bellyFlat': 0, 'section.peduncleKeel': 0, 'head.width': 1,
+      'head.snoutWidth': 0.55, 'head.snoutFlatten': 0.1, 'head.operculum': 0.05, 'eye.bulge': 0.3, 'eye.elevation': 0.15,
+      'pupil.size': 0.42, 'pupil.stretch': -0.3, 'pupil.point': 0.15, 'pupil.lid': 0, 'pupil.iris': 0.9,
+      'fins.pectoralSplay': 0, 'fins.pelvicSplay': 0, 'fins.fold': 0.25, 'fins.curl': 0.1,
+      'fins.thickness': 1.4, 'skin.relief': 0.05, 'skin.wetness': 0.9, 'skin.asymmetry': 0.3,
+      'motion.mode': 0, 'motion.speed': 0.7, 'motion.amplitude': 1.2 },
     colour: { 'palette.family': 6, 'pigment.pattern': 5, 'pigment.scale': 0.9, 'pigment.coverage': 0.6, 'pigment.dorsal': 0, 'sheen.on': 0, 'eyeBar.on': 0 },
     params: { body_curve_type: 4, body_length: 480, body_height: 48, scale_type: 4, pattern_type: 7,
       pattern_scale: 0.85, has_pectoral: 0, has_pelvic: 0, finlet_type: 5, dorsal_length: 45,
@@ -49,6 +78,15 @@ export const fishPresets: readonly FishPreset[] = [
     id: 'pike', label: 'Northern pike',
     description: 'An elongated predator with rear-set fins, long jaws and teeth; pale spots are outlined.',
     source: 'https://wdfw.wa.gov/species-habitats/invasive/esox-lucius',
+    // Subcylindrical, slightly compressed; broad dorsoventrally flattened
+    // "duck-bill" snout; dorsolateral eyes; subcarangiform ambush predator.
+    form: { 'section.compression': 0.7, 'section.widthPeak': 0.3, 'section.shoulder': 0.5, 'section.dorsalRidge': 0.1,
+      'section.ventralKeel': 0.05, 'section.bellyFlat': 0.15, 'section.peduncleKeel': 0.05, 'head.width': 0.95,
+      'head.snoutWidth': 1.1, 'head.snoutFlatten': 0.75, 'head.operculum': 0.55, 'eye.bulge': 0.35, 'eye.elevation': 0.25,
+      'pupil.size': 0.4, 'pupil.stretch': 0.15, 'pupil.point': 0.75, 'pupil.lid': 0, 'pupil.iris': 0.94,
+      'fins.pectoralSplay': 30, 'fins.pelvicSplay': 25, 'fins.fold': 0.2, 'fins.curl': 0.1,
+      'fins.thickness': 1, 'skin.relief': 0.3, 'skin.wetness': 0.75, 'skin.asymmetry': 0.35,
+      'motion.mode': 1, 'motion.speed': 0.9, 'motion.amplitude': 1.2 },
     colour: { 'palette.family': 5, 'pigment.pattern': 1, 'pigment.scale': 0.8, 'pigment.fins': 1, 'sheen.on': 0, 'eyeBar.on': 0 },
     params: { body_curve_type: 5, body_length: 440, body_height: 58, scale_type: 5, scale_scale: 0.8,
       pattern_type: 9, pattern_scale: 0.7, dorsal_start: 22, dorsal_end: 29, dorsal_length: 55,
@@ -60,6 +98,15 @@ export const fishPresets: readonly FishPreset[] = [
     id: 'sturgeon', label: 'Atlantic sturgeon',
     description: 'An elongated body with rows of scutes, a long snout, underside barbels and an unequal tail.',
     source: 'https://biogeodb.stri.si.edu/caribbean/en/thefishes/species/2760',
+    // Pentagonal-ish section from the scute rows: dorsal ridge, widest low, flat
+    // belly; depressed conical snout; broad pectorals held out from the flank.
+    form: { 'section.compression': 0.85, 'section.widthPeak': 0.28, 'section.shoulder': 0.56, 'section.dorsalRidge': 0.5,
+      'section.ventralKeel': 0, 'section.bellyFlat': 0.75, 'section.peduncleKeel': 0.2, 'head.width': 1.05,
+      'head.snoutWidth': 0.8, 'head.snoutFlatten': 0.6, 'head.operculum': 0.45, 'eye.bulge': 0.15, 'eye.elevation': 0.35,
+      'pupil.size': 0.36, 'pupil.stretch': 0.45, 'pupil.point': 0, 'pupil.lid': 0.25, 'pupil.iris': 0.86,
+      'fins.pectoralSplay': 55, 'fins.pelvicSplay': 40, 'fins.fold': 0.15, 'fins.curl': 0.15,
+      'fins.thickness': 1.3, 'skin.relief': 0.6, 'skin.wetness': 0.5, 'skin.asymmetry': 0.2,
+      'motion.mode': 1, 'motion.speed': 0.6, 'motion.amplitude': 0.9 },
     colour: { 'palette.family': 6, 'pigment.pattern': 0, 'countershade.strength': 0.85, 'sheen.on': 0, 'eyeBar.on': 0 },
     params: { body_curve_type: 5, body_length: 420, body_height: 70, scale_type: 9, pattern_type: 0,
       dorsal_start: 23, dorsal_end: 29, dorsal_length: 60, wing_length: 65,
@@ -71,6 +118,15 @@ export const fishPresets: readonly FishPreset[] = [
     id: 'lionfish', label: 'Red lionfish',
     description: 'Exaggerated dorsal spines and pectoral rays, smooth-edged scales and dark bars.',
     source: 'https://australian.museum/learn/animals/fishes/common-lionfish-pterois-volitans/',
+    // Moderately compressed body under a large bony head; fan pectorals spread wide;
+    // hovers and stalks on pectoral and median-fin strokes.
+    form: { 'section.compression': 0.5, 'section.widthPeak': 0.3, 'section.shoulder': 0.42, 'section.dorsalRidge': 0.35,
+      'section.ventralKeel': 0.2, 'section.bellyFlat': 0.05, 'section.peduncleKeel': 0, 'head.width': 1.1,
+      'head.snoutWidth': 0.55, 'head.snoutFlatten': 0.1, 'head.operculum': 0.6, 'eye.bulge': 0.55, 'eye.elevation': 0.15,
+      'pupil.size': 0.5, 'pupil.stretch': 0.1, 'pupil.point': 0.15, 'pupil.lid': 0.1, 'pupil.iris': 0.95,
+      'fins.pectoralSplay': 50, 'fins.pelvicSplay': 30, 'fins.fold': 0.5, 'fins.curl': 0.2,
+      'fins.thickness': 0.7, 'skin.relief': 0.4, 'skin.wetness': 0.45, 'skin.asymmetry': 0.1,
+      'motion.mode': 4, 'motion.speed': 0.6, 'motion.amplitude': 0.5 },
     colour: { 'palette.family': 3, 'pigment.pattern': 3, 'pigment.scale': 1.2, 'pigment.coverage': 0.55, 'pigment.dorsal': 0, 'pigment.fins': 1, 'eyeBar.on': 0 },
     params: { body_curve_type: 3, body_length: 270, body_height: 95, scale_type: 5, pattern_type: 3,
       pattern_scale: 0.55, dorsal_texture_type: 1, dorsal_length: 170, dorsal_start: 7, dorsal_end: 27,
@@ -81,6 +137,15 @@ export const fishPresets: readonly FishPreset[] = [
     id: 'catfish', label: 'Channel catfish',
     description: 'Smooth skin, scattered spots, visible barbels, an adipose fin and a forked tail.',
     source: 'https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/channel-catfish/',
+    // Broad depressed head and round fore-body (compressed toward the tail),
+    // flat belly, dorsolateral eyes, locked-out pectoral spines.
+    form: { 'section.compression': 0.9, 'section.widthPeak': 0.18, 'section.shoulder': 0.55, 'section.dorsalRidge': 0.05,
+      'section.ventralKeel': 0, 'section.bellyFlat': 0.6, 'section.peduncleKeel': 0, 'head.width': 1.35,
+      'head.snoutWidth': 1.3, 'head.snoutFlatten': 0.75, 'head.operculum': 0.4, 'eye.bulge': 0.2, 'eye.elevation': 0.45,
+      'pupil.size': 0.45, 'pupil.stretch': -0.05, 'pupil.point': 0, 'pupil.lid': 0.15, 'pupil.iris': 0.88,
+      'fins.pectoralSplay': 45, 'fins.pelvicSplay': 35, 'fins.fold': 0.2, 'fins.curl': 0.15,
+      'fins.thickness': 1.2, 'skin.relief': 0.05, 'skin.wetness': 0.85, 'skin.asymmetry': 0.3,
+      'motion.mode': 1, 'motion.speed': 0.8, 'motion.amplitude': 1 },
     colour: { 'palette.family': 0, 'pigment.pattern': 1, 'pigment.scale': 0.7, 'pigment.coverage': 0.25, 'blush.on': 0, 'eyeBar.on': 0 },
     params: { body_curve_type: 5, body_length: 370, body_height: 90, scale_type: 4, pattern_type: 1,
       pattern_scale: 0.85, dorsal_type: 1, dorsal_start: 10, dorsal_end: 17, dorsal_length: 65,
@@ -92,6 +157,15 @@ export const fishPresets: readonly FishPreset[] = [
     id: 'gar', label: 'Florida gar',
     description: 'Diamond armor and scattered spots, with a long toothy snout and rear-set fins.',
     source: 'https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/florida-gar/',
+    // Near-cylindrical armoured body; broad, flattened snout (platyrhincus =
+    // "flat snout"); stiff ganoid armour limits undulation.
+    form: { 'section.compression': 0.85, 'section.widthPeak': 0.4, 'section.shoulder': 0.5, 'section.dorsalRidge': 0.1,
+      'section.ventralKeel': 0.05, 'section.bellyFlat': 0.2, 'section.peduncleKeel': 0, 'head.width': 0.9,
+      'head.snoutWidth': 1, 'head.snoutFlatten': 0.6, 'head.operculum': 0.5, 'eye.bulge': 0.25, 'eye.elevation': 0.2,
+      'pupil.size': 0.4, 'pupil.stretch': 0.2, 'pupil.point': 0.5, 'pupil.lid': 0, 'pupil.iris': 0.93,
+      'fins.pectoralSplay': 30, 'fins.pelvicSplay': 25, 'fins.fold': 0.15, 'fins.curl': 0.05,
+      'fins.thickness': 1.1, 'skin.relief': 0.7, 'skin.wetness': 0.35, 'skin.asymmetry': 0.25,
+      'motion.mode': 1, 'motion.speed': 0.5, 'motion.amplitude': 0.7 },
     colour: { 'palette.family': 1, 'pigment.pattern': 1, 'pigment.fins': 1, 'pigment.dorsal': 0.5, 'eyeBar.on': 0 },
     params: { body_curve_type: 5, body_length: 450, body_height: 55, scale_type: 7, pattern_type: 1,
       pattern_scale: 0.8, dorsal_start: 23, dorsal_end: 29, dorsal_length: 40,
